@@ -1,0 +1,247 @@
+/* ============================================================
+   GUESTBOOK - stile old net
+   Sfondi presi da media.html (cambiali dalle variabili qui sotto),
+   finestre grigie con bevel stile Windows 98, nessun glow.
+   Le barre del titolo (h2) restano quelle dell'index (welcompage.css).
+   Classi .firma/.numero/.nome/.risposta sono generate dal JS:
+   non rinominarle.
+   ============================================================ */
+
+.gbp {
+  /* --- sfondi: scegli dalla lista di media.html (immagini/sfondi/) --- */
+  --bg-pagina: url("https://hub.sansovini.it/media/immagini/sfondi/stelle1.webp");
+  --bg-form:   url("https://hub.sansovini.it/media/immagini/sfondi/flowers.png");
+  --bg-firme:  url("https://hub.sansovini.it/media/immagini/sfondi/bats.gif");
+  --bg-lato:   url("https://hub.sansovini.it/media/immagini/sfondi/stars4.gif");
+  --bg-stelle: url("https://hub.sansovini.it/media/immagini/sfondi/stars5.gif");
+
+  --gb-navy:    #000080;
+  --gb-argento: #c0c0c0;
+  --gb-carta:   #fff8e0;
+}
+
+/* sfondo della pagina */
+body.gbp{
+  background:#000 var(--bg-pagina) repeat fixed;
+}
+
+/* ---- layout ---- */
+.gbp .centro{display:flex;flex-direction:column;gap:22px;min-width:0}
+
+/* finestre di default (colonne laterali): stelle come nell'index */
+.gbp .win{
+  background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.78)),
+             #000 var(--bg-stelle) repeat;
+}
+/* finestra laterale con sfondo diverso */
+.gbp .win.gb-lato{
+  background:#000 var(--bg-lato) repeat;
+}
+
+/* finestre centrali: sfondo a immagine, cornice netta */
+.gbp .centro > .win{
+  padding:0 10px 12px;
+  border:2px solid var(--linea);
+  box-shadow:3px 3px 0 #000;
+}
+.gbp .centro > .win > h2{margin:0 -10px 12px}
+
+.gbp .centro > .gb-form{background:#000 var(--bg-form) repeat}
+.gbp .centro > .gb-list{background:#000 var(--bg-firme) repeat}
+
+/* ---- pannello del form: carta piena sopra la carta da parati ---- */
+.gbp .gb-pannello{
+  background:var(--gb-carta);
+  color:#2b2410;
+  border:2px solid;
+  border-color:#808080 #fff #fff #808080;
+  padding:12px;
+}
+
+.gbp .gb-testa{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+.gbp .gb-testa img{flex:none;max-width:120px;height:auto}
+.gbp .intro{
+  margin:0;
+  font:16px/1.4 "Times New Roman",Times,serif;
+  color:#2b2410;
+}
+
+/* ---- form ---- */
+#firma{display:flex;flex-direction:column;gap:12px}
+#firma .riga{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#firma label{
+  display:block;
+  font:bold 13px "Courier New",monospace;
+  color:#2b2410;
+}
+#firma label .lab{display:block;margin-bottom:3px}
+#firma input,
+#firma textarea{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  background:#fff;
+  color:#000;
+  border:2px solid;
+  border-color:#808080 #fff #fff #808080;
+  border-radius:0;
+  padding:6px 8px;
+  font:15px "Courier New",monospace;
+  caret-color:#000;
+}
+#firma input::placeholder,
+#firma textarea::placeholder{color:#8a8a8a;font-style:italic}
+#firma input:focus,
+#firma textarea:focus{outline:2px solid var(--gb-navy);outline-offset:0}
+#firma textarea{resize:vertical;min-height:96px}
+#firma .trappola{position:absolute;left:-9999px;width:1px;height:1px}
+
+/* ---- riga di invio ---- */
+.invio{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+
+/* bottoni grigi con bevel, come i tab di media.html */
+.gbp button{
+  background:var(--gb-argento);
+  color:#000;
+  border:2px solid;
+  border-color:#fff #404040 #404040 #fff;
+  font:bold 14px "Courier New",monospace;
+  padding:5px 16px;
+  cursor:pointer;
+}
+.gbp button:hover{background:#d4d4d4}
+.gbp button:active{border-color:#404040 #fff #fff #404040}
+.gbp button:focus-visible{outline:2px dotted #000;outline-offset:-6px}
+.gbp button:disabled{opacity:.55;cursor:wait}
+.gbp button[type="submit"]{background:var(--gb-navy);color:#ff0}
+.gbp button[type="submit"]:hover{background:#0000a8}
+
+#stato{font:bold 13px "Courier New",monospace;color:#8a1c1c}
+#conta{margin-left:auto;font:12px "Courier New",monospace;color:#5c5028}
+
+/* ---- contatore: targa nera con gli alieni ai lati ---- */
+.gbp .totale{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin:0 0 12px;
+  padding:6px 10px;
+  background:none;
+  border:none;
+  border-color:none;
+  font:14px "Courier New",monospace;
+  color:var(--crema);
+  text-align:center;
+}
+.gbp .totale img{height:44px;width:auto;flex:none}
+.gbp .totale .cifre{
+  display:inline-block;
+  min-width:64px;
+  padding:2px 8px;
+  background:none;
+  color:none;
+  border:none;
+  font-weight:bold;
+  letter-spacing:4px;
+}
+
+
+/* ---- messaggio di caricamento ---- */
+#firme > p{
+  text-align:center;
+  color:var(--crema);
+  font:13px "Courier New",monospace;
+  padding:20px 0;
+}
+
+/* ---- firme: finestrelle grigie stile Windows 98 ---- */
+.gbp .firma{
+  margin:0 0 14px;
+  padding:2px;
+  background:var(--gb-argento);
+  border:2px solid;
+  border-color:#fff #404040 #404040 #fff;
+  box-shadow:3px 3px 0 #000;
+}
+.gbp .firma header{
+  display:flex;
+  flex-wrap:wrap;
+  gap:2px 10px;
+  align-items:baseline;
+  padding:3px 8px;
+  background:linear-gradient(90deg,#000080 0%,#1084d0 100%);
+  color:#fff;
+  font:bold 13px "Courier New",monospace;
+}
+.gbp .firma .numero{display:none}
+.gbp .firma .nome{color:#ff0;overflow-wrap:anywhere}
+.gbp .firma .nome a{color:inherit;text-decoration:underline}
+.gbp .firma .nome a:hover{color:#fff}
+.gbp .firma time{margin-left:auto;font-weight:normal;font-size:11px;color:#dfe8ff}
+
+.gbp .firma p{
+  margin:2px 0 0;
+  padding:8px 10px;
+  background:#fff;
+  color:#000;
+  border:2px solid;
+  border-color:#808080 #fff #fff #808080;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:15px/1.4 "Times New Roman",Times,serif;
+}
+
+/* risposta: riquadro giallo chiaro dentro la stessa finestrella */
+.gbp .firma .risposta{
+  margin:2px 0 0;
+  padding:6px 10px 8px;
+  background:#ffffcc;
+  border:2px solid;
+  border-color:#808080 #fff #fff #808080;
+}
+.gbp .firma .risposta b{
+  display:block;
+  color:#800000;
+  font:bold 12px "Courier New",monospace;
+}
+.gbp .firma .risposta p{
+  margin:0;
+  padding:2px 0 0;
+  background:none;
+  border:0;
+  font-size:14px;
+}
+
+/* ---- pulsante "older" ---- */
+#altre{display:block;margin:14px auto 0}
+#altre[hidden]{display:none}
+
+/* ---- finestrella decorativa nella colonna sinistra ---- */
+.gbp .gb-extra{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  padding:12px 8px;
+}
+.gbp .gb-extra img{max-width:100%;max-height:70px;width:auto;height:auto}
+.gbp .gb-extra a{display:inline-block}
+
+/* ---- responsive ---- */
+@media (max-width:640px){
+  #firma .riga{grid-template-columns:1fr}
+  #conta{margin-left:0}
+  .invio{gap:10px}
+  .gbp .gb-testa{flex-direction:column;align-items:flex-start}
+  .gbp .centro > .win{padding:0 8px 10px}
+  .gbp .centro > .win > h2{margin:0 -8px 10px}
+  .gbp .totale img{height:32px}
+}

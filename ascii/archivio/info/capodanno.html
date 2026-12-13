@@ -1,0 +1,186 @@
+<!DOCTYPE HTML>
+<html lang="it">
+<TITLE>COUNTDOWN</TITLE>
+<HEAD>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<link rel="icon" type="image/webp" href="https://hub.sansovini.it/media/immagini/muffin.webp">
+<link rel="shortcut icon" href="https://www.sansovini.it/imedia/immagini/muffin.webp">
+<link rel="canonical" href="https://hub.sansovini.it/" />
+<link rel="stylesheet" href="https://hub.sansovini.it/aspetto-e-motori/style.css" />
+
+<style>
+  /* Sfondo dei fuochi d'artificio: a tutto schermo, dietro ai contenuti */
+  #fuochi {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+    white-space: pre;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1;
+    background: transparent;
+    text-shadow: none; /* toglie l'alone verde del body, che altera i colori dei fuochi */
+  }
+
+  /* MODULATORE VELO SCURO sopra i fuochi (il tuo style.css ha rgba(0,0,0,0.4) su #archive-content) */
+  :root { --velo-scuro: 0; } /* 0 = nessun velo (fuochi pieni), 0.4 = come prima, 1 = nero pieno */
+  #archive-content { background: rgba(0, 0, 0, var(--velo-scuro)); }
+</style>
+</HEAD>
+<BODY>
+
+<div id="archive-content" style="text-align: center;">
+<PRE>
+
+
+
+<main>
+<B><SPAN ID="ascii-timer">-- GIORNI -- ORE -- MIN -- SEC</SPAN></B>
+</main>
+
+
+
+</PRE>
+</div>
+
+<div class="immagine-ascii-destra">
+    <pre>⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣤⣄⡀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡸⠋⠀⠘⣇⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⠇⠀⠀⠀⢸⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡜⠀⠀⠀⠀⢸⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⠇⠀⠀⠀⠀⢸⠇⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡎⠀⠀⠀⠀⠀⢸⠀⠀⠀
+⠀⠀⢀⣀⣀⣀⠀⠀⠀⠀⠀⢀⣀⣤⡤⠤⠤⠤⠤⢤⣤⣀⡤⢖⡿⠛⠉⢳⠀⠀⠀⠀⠀⢸⠀⠀⠀
+⠀⢼⠁⠉⠉⠛⠻⢭⡓⠒⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⣏⠀⠀⠀⢸⠀⠀⠀⠀⠀⡤⠀⠀⠀
+⠀⠸⡄⠀⠀⠀⠀⢸⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠂⠀⠀⡜⠀⠀⠀⠀⢀⡇⠀⠀⠀
+⠀⠀⢷⠀⠀⠀⠠⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢣⢠⠏⠀⠀⠀⠀⢸⠃⠀⠀⠀
+⠀⠀⠈⢧⠀⢀⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡞⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀
+⠀⠀⠀⠈⢳⡈⠁⠀⠀⠀⠀⠀⣀⡀⠀⠀⠀⠀⠀⠀⠀⣶⣶⣦⠀⠀⢹⠀⠀⠀⠀⠀⡎⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⢠⣾⣿⣿⡄⠀⠀⠀⠀⡀⠀⣿⣿⣿⡇⠀⢈⣧⠤⠤⠶⠶⢷⠒⠒⠂⠀
+⠀⠀⢀⣀⣠⡧⠄⠀⠀⠀⣾⣿⣿⣿⠇⠀⠀⠀⠙⠁⠀⠙⠻⠿⠃⠀⠨⣼⣤⣀⡀⠀⠈⢧⠀⠀⠀
+⠘⠉⠁⠀⢸⣤⡤⠀⠀⠀⠛⢿⡿⠋⠀⠀⠀⠀⠴⠦⠀⠀⠀⠀⠀⠐⣲⣯⡀⠀⠈⠙⠓⠺⣧⣄⡀
+⠀⣀⡤⠚⠉⢳⡴⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡼⠃⠀⠈⠓⢦⡀⠀⠀⢸⠀⠈
+⠀⠁⠀⢀⡔⠉⠙⡶⢄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠴⠚⠁⠀⠀⠀⠀⠀⠀⠈⠓⠆⠀⡇⠀
+⠀⠀⠰⠋⠀⠀⢸⡇⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠁⠀
+⠀⠀⠀⠀⠀⠀⠈⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡎⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠹⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠙⢆⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠄⠀⢰⠇⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠶⠺⣇⠀⣀⡜⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢱⡄⠀⠀⠀⠹⡟⠒⢢⡀⠀⠀⠀⠀⢀⡏⠀⠀⠀⠈⠉⠉⠁⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣄⠀⠀⢀⡇⠀⠀⠻⣄⠀⠀⠀⡸⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢷⠶⠋⠀⠀⠀⠀⠈⣣⠶⠖⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</pre>
+</div>
+
+<div class="immagine-ascii-sinistra">
+    <pre>.;;,     .;;,
+`  ;;   ;;  '
+   ;;   ;; ,  .;;;.   .;;,;;;,  .;;,;;;,  .;;.  .;;.
+ ,;;;;;;;;;'  `   ;;  ` ;;   ;; ` ;;   ;; ` ;;  ;; '
+ ` ;;   ;;    .;;.;;    ;;   ;;   ;;   ;;   ;;  ;;
+   ;;   ;;    ;;  ;; ,  ;;   ;;   ;;   ;;   ;;  ;;
+.  ;;    ';;' `;;;';;'  ;;';;'    ;;';;'     `;;';
+';;'                    ;;        ;;            ;;
+                     .  ;;     .  ;;         .  ;;
+                     ';;'      ';;'          ';;'
+
+               .;;, ,;;;,
+               `  ;;    ;;
+                  ;;    ;;     ,;;,  .;;.      .;;,
+                  ;;    ;;    ;;  ;; ` ;;      ;; '
+                  ;;    ;;    ;;;;;'   ;;  ;;  ;;
+                  ;;    ;;    ;;   .   ;;  ;;  ;;
+               .  ;;     ';;'  `;;;'    `;;'`;;'
+               ';;'
+
+                              .;;.     .;;.
+                              `  ;;   ;;  '
+                                 ;;   ;;   .;;,  .;;;.   .;;.;;;,
+                                 ;;   ;;  ;;  ;; '   ;;  ` ;;   '
+                                 ;;   ;;  ;;;;;' .;;,;;    ;;
+                                  `;;;';  ;;   . ;;  ;; ,  ;;
+                                      ;;   `;;;'  `;;';;'  ;'
+                                      ;;
+                                  .'  ;;
+                                  ';;;'
+</pre>
+</div>
+
+<pre id="fuochi"></pre>
+
+<script src="https://hub.sansovini.it/aspetto-e-motori/fuochi.js"></script>
+<script src="https://hub.sansovini.it/aspetto-e-motori/musica.js"></script>
+
+<!-- COUNTDOWN A CAPODANNO (ora italiana) -->
+<script>
+/* ── CONFIGURAZIONE COUNTDOWN ── */
+const COUNTDOWN_ELEMENT_ID = "ascii-timer";   // id dello <span> che mostra il conto alla rovescia
+const COUNTDOWN_TIMEZONE = "Europe/Rome";     // fuso orario del conto alla rovescia
+const COUNTDOWN_CELEBRAZIONE_ORE = 24;        // per quante ore dopo la mezzanotte mostrare il messaggio di auguri
+const COUNTDOWN_MESSAGGIO = "BUON ANNO {anno}!"; // {anno} viene sostituito con il nuovo anno
+
+(function () {
+  const el = document.getElementById(COUNTDOWN_ELEMENT_ID);
+  if (!el) return;
+
+  const pad = (n) => String(n).padStart(2, "0");
+
+  /* Differenza (ms) tra l'ora nel fuso scelto e UTC, nell'istante ts */
+  function offsetMs(ts) {
+    const p = {};
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: COUNTDOWN_TIMEZONE, hourCycle: "h23",
+      year: "numeric", month: "numeric", day: "numeric",
+      hour: "numeric", minute: "numeric", second: "numeric",
+    }).formatToParts(new Date(ts)).forEach((x) => { if (x.type !== "literal") p[x.type] = +x.value; });
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - ts;
+  }
+
+  /* Anno corrente nel fuso scelto */
+  function annoCorrente(ts) {
+    return +new Intl.DateTimeFormat("en-US", { timeZone: COUNTDOWN_TIMEZONE, year: "numeric" }).format(new Date(ts));
+  }
+
+  /* Istante esatto (ms) del 1 gennaio dell'anno y alle 00:00 nel fuso scelto */
+  function capodanno(y) {
+    const utc = Date.UTC(y, 0, 1);
+    return utc - offsetMs(utc);
+  }
+
+  function render() {
+    const now = Date.now();
+    const y = annoCorrente(now);
+
+    // appena scattata la mezzanotte: messaggio di auguri
+    if (now - capodanno(y) < COUNTDOWN_CELEBRAZIONE_ORE * 3600000) {
+      el.textContent = COUNTDOWN_MESSAGGIO.replace("{anno}", y);
+      return;
+    }
+
+    let s = Math.max(0, Math.floor((capodanno(y + 1) - now) / 1000));
+    const d = Math.floor(s / 86400); s -= d * 86400;
+    const h = Math.floor(s / 3600);  s -= h * 3600;
+    const m = Math.floor(s / 60);    s -= m * 60;
+
+    el.textContent =
+      pad(d) + (d === 1 ? " GIORNO " : " GIORNI ") +
+      pad(h) + (h === 1 ? " ORA " : " ORE ") +
+      pad(m) + " MIN " +
+      pad(s) + " SEC";
+  }
+
+  /* Aggiorna allo scattare di ogni secondo */
+  function tick() {
+    render();
+    setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+  }
+  tick();
+})();
+</script>
+</BODY>
+</HTML>

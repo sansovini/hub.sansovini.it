@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alien Attack</title>
+  <link href="https://hub.sansovini.it/images/alieno.png" rel="icon" type="image/png" />
+  <style>
+    /* Layout base  */
+    body {
+      background-color: #000;
+      color: #0f0;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    /* Sfondo tunnel ASCII */
+    #tunnel-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: 100%;
+      line-height: 10px;
+      letter-spacing: 2px;
+      white-space: pre;
+      pointer-events: none;
+      opacity: 0.3;           /* valore iniziale — viene letto da JS */
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      filter: blur(0.4px);
+    }
+
+    /* Gioco */
+    #game-container {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+      background: none;
+    }
+
+    /* rendering ASCII del gioco */
+    pre#game {
+      line-height: 1.1;
+      font-size: 1.8vh;
+      display: inline-block;
+      background: none;
+      user-select: none;
+      margin: 0;
+    }
+
+    /* allineamento e bottoni */
+    .controls {
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    button {
+      background: none;
+      color: #0f0;
+      border: none;
+      padding: 4px 10px;
+      margin: 2px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    button:hover {
+      color: #fff;
+      text-shadow: 0 0 8px #0f0;
+    }
+
+    /*  tastiera*/
+    .instructions {
+     background: none;
+      color: #0f0;
+      border: none;
+      padding: 4px 10px;
+      margin: 2px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    /* opacità sfondo */
+    .opacity-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: #0a0;
+    }
+    .opacity-control input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 120px;
+      height: 3px;
+      background: #0f0;
+      outline: none;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    .opacity-control input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #0f0;
+      box-shadow: 0 0 6px #0f0;
+    }
+    .opacity-control input[type="range"]::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #0f0;
+      border: none;
+      box-shadow: 0 0 6px #0f0;
+    }
+    #opacityValue {
+      min-width: 32px;
+      text-align: right;
+      color: #0f0;
+    }
+
+    /* bottone di ritorno ai giochi */
+    .ascii-button-link {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      text-decoration: none;
+      z-index: 100;
+      transition: all 0.2s ease;
+    }
+    .ascii-button {
+      color: #0f0;
+      font-size: 12px;
+      line-height: 1.2;
+      padding: 5px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 0;
+      background: none;
+    }
+    .ascii-button-link:hover .ascii-button {
+      color: #fff;
+      text-shadow: 0 0 10px #0f0;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      .ascii-button { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- bottone -->
+  <a class="ascii-button-link" href="https://hub.sansovini.it/archivio/giochi">
+    <pre class="ascii-button">
+      <p>Movimenti: [ A ] [ D ]</p>
++-----------------------+
+|  [ TORNA AI GIOCHI ]  |
++-----------------------+</pre>
+  </a>
+
+  <!--  Sfondo tunnel ASCII  -->
+  <div id="tunnel-container"></div>
+
+  <!-- Contenitore principale  -->
+  <div id="game-container">
+    <pre id="game"></pre>
+
+    <div class="controls">
+      <button id="btnPause">[ Pausa ]</button>
+      <button id="btnRestart">[ Reset ]</button>
+      <br />
+      <button id="btnEasy">[ Facile ]</button>
+      <button id="btnNormal">[ Normale ]</button>
+      <button id="btnHard">[ Difficile ]</button>
+      <br />
+    <button id="btnToggleBg">[ Sfondo: ON ]</button>
+  </div>
+
+  <script>
+    /* ══════════════════════════════════════════
+        sfondo effetto tunnel in caratteri ASCII.
+       ══════════════════════════════════════════ */
+
+    const tunnelContainer = document.getElementById('tunnel-container');
+
+    /** Caratteri usati per disegnare il tunnel (dal denso al vuoto) */
+    const tunnelChars = "@#S%?*+;:,.. ";
+
+    /** Dimensioni del tunnel in caratteri  */
+    let tw, th;
+
+    /** Frame corrente dell'animazione tunnel (avanzamento temporale) */
+    let tFrame = 0;
+
+    /** Se false, l'animazione tunnel è sospesa */
+    let tunnelActive = true;
+
+    /**
+     * updateTunnelSize()
+     * Ricalcola le dimensioni della griglia ASCII del tunnel
+     * in base alla finestra corrente. Chiamata al resize.
+     */
+    function updateTunnelSize() {
+      tw = Math.ceil(window.innerWidth / 5);
+      th = Math.ceil(window.innerHeight / 6);
+    }
+
+    /**
+     * drawTunnel()
+     * Disegna un frame del tunnel ASCII e schedula il successivo
+     * tramite requestAnimationFrame. Usa coordinate polari per
+     * calcolare angolo e raggio di ogni cella e mappare un valore
+     * su un carattere ASCII.
+     */
+    function drawTunnel() {
+      if (!tunnelActive) return; // Esce subito se il tunnel è disattivo
+
+      let output = "";
+      tFrame += 0.03; // Avanza il tempo: muove il tunnel verso di noi
+
+      for (let y = 0; y < th; y++) {
+        for (let x = 0; x < tw; x++) {
+          // Coordinate normalizzate [-1, 1] con correzione aspect ratio
+          let nx = (x / tw) * 2 - 1;
+          let ny = (y / th) * 2 - 1;
+          nx *= (window.innerWidth / window.innerHeight) * 0.8;
+
+          // Coordinate polari
+          let angle  = Math.atan2(ny, nx) + Math.sin(tFrame * 0.5);
+          let radius = Math.sqrt(nx * nx + ny * ny);
+          if (radius < 0.01) radius = 0.01;
+
+          // Mapping UV per creare l'effetto di profondità
+          let u = angle * (2 / Math.PI);
+          let v = (1 / radius) + tFrame;
+
+          // Valore di luminosità → indice nel set di caratteri
+          let value = Math.abs(Math.sin(u * 4) * Math.cos(v * 2.5));
+          value = Math.pow(value, 0.5);
+          let charIndex = Math.floor(value * (tunnelChars.length - 1));
+
+          output += (radius > 2.0) ? " " : tunnelChars[charIndex];
+        }
+        output += "\n";
+      }
+
+      tunnelContainer.textContent = output;
+      requestAnimationFrame(drawTunnel);
+    }
+
+
+    /* ═══════════════════
+       GIOCO ALIEN ATTACK
+       ════════════════════ */
+
+    (() => {
+      /* ── Costanti di campo ───────────────────────────────────────── */
+      const WIDTH        = 64;
+      const HEIGHT       = 44;
+      const PLAYER_CHAR  = "^";
+      const BARRIER_CHAR = "#";
+      const BULLET_PLAYER = "¡";
+      const BULLET_ALIEN  = "!";
+      const EMPTY        = " ";
+
+      /* ── Configurazioni di difficoltà ───────────────────────────── */
+      const DIFFICULTIES = {
+        easy: {
+          label: "FACILE",
+          alienShotChance: 0.002,   // probabilità di sparo alieno per frame
+          alienBaseStep:   0.9,     // intervallo base tra i passi della flotta (s)
+          lives: 4,
+          delay: 150                // cooldown sparo giocatore (ms)
+        },
+        normal: {
+          label: "NORMALE",
+          alienShotChance: 0.004,
+          alienBaseStep:   0.3,
+          lives: 3,
+          delay: 200
+        },
+        hard: {
+          label: "DIFFICILE",
+          alienShotChance: 0.01,
+          alienBaseStep:   0.4,
+          lives: 3,
+          delay: 300
+        }
+      };
+
+      /* ── Sprite degli alieni (2 frame di animazione, 3 tipi) ─────── */
+      const ALIEN_FRAMES = [
+        // Frame 0
+        [
+          [" /-\\ ", "|o o|", "\\-^-/"],   // tipo 0 (riga in cima)
+          [" /W\\ ", "|^^^|", " \\_/ "],   // tipo 1
+          [" .-. ", "(o o)", " =-= "]    // tipo 2
+        ],
+        // Frame 1
+        [
+          [" /-\\ ", "|o^o|", "\\-v-/"],
+          [" /W\\ ", "|v v|", " \\-/ "],
+          [" .-. ", "(o^o)", " =_= "]
+        ]
+      ];
+
+      /* ── Riferimento all'elemento di output ──────────────────────── */
+      const out = document.getElementById("game");
+
+      /* ── Stato globale del gioco ─────────────────────────────────── */
+      let difficultyKey = "normal";
+      let score = 0, lives = 3, level = 1;
+      let paused = false, gameOver = false;
+
+      /* ── Stato del giocatore ─────────────────────────────────────── */
+      let player = { x: 32, y: HEIGHT - 2, cooldown: 0 };
+
+      /* ── Entità dinamiche ────────────────────────────────────────── */
+      let playerShots = []; // proiettili del giocatore
+      let alienShots  = []; // proiettili degli alieni
+      let aliens      = []; // tutti gli alieni
+      let barriers    = []; // pezzi di barriera con hp
+
+      /* ── Stato della flotta aliena ───────────────────────────────── */
+      let fleet = { dir: 1, timer: 0, interval: 0.7 };
+
+      /* ── Animazione sprite ───────────────────────────────────────── */
+      let animFrame = 0, animTimer = 0;
+
+      /* ── Messaggio flash a schermo ───────────────────────────────── */
+      let flashText = "", flashTimer = 0;
+
+      /* ── Tasti premuti (Set per gestire più tasti simultanei) ────── */
+      const keys = new Set();
+
+      /* ── Listener tastiera ───────────────────────────────────────── */
+      window.addEventListener("keydown", e => {
+        // Blocca lo scroll di pagina per i tasti di gioco
+        if (["ArrowLeft", "ArrowRight", " ", "p", "r"].includes(e.key.toLowerCase())) {
+          e.preventDefault();
+        }
+        if (e.key.toLowerCase() === "p") togglePause();
+        if (e.key.toLowerCase() === "r") restart();
+        keys.add(e.key.toLowerCase());
+      });
+      window.addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
+
+
+      /* ─────────────────────────────────────────────────────────────
+         setupLevel()
+         Inizializza (o reimposta) il livello corrente:
+         posizione giocatore, griglia alieni 3×8 e 3 barriere.
+         ───────────────────────────────────────────────────────────── */
+      function setupLevel() {
+        playerShots = [];
+        alienShots  = [];
+        aliens      = [];
+        barriers    = [];
+        player.x    = 32;
+
+        const diff = DIFFICULTIES[difficultyKey];
+
+        // Griglia 3 righe × 8 colonne di alieni
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 8; c++) {
+            aliens.push({
+              x: 5 + c * 7,
+              y: 4 + r * 4,
+              alive: true,
+              type: r
+            });
+          }
+        }
+
+        // 3 barriere centrate a x = 12, 32, 52
+        [12, 32, 52].forEach(cx => {
+          for (let i = -3; i <= 3; i++) {
+            barriers.push({ x: cx + i, y: player.y - 3, hp: 3 });
+          }
+        });
+
+        // La flotta va più veloce ai livelli alti
+        fleet.interval = Math.max(0.2, diff.alienBaseStep - (level * 0.05));
+      }
+
+
+      /* ─────────────────────────────────────────────────────────────
+         update(dt)
+         Aggiorna tutta la logica di gioco per il frame corrente.
+         dt = delta-time in secondi dall'ultimo frame.
+         ───────────────────────────────────────────────────────────── */
+      function update(dt) {
+        const diff = DIFFICULTIES[difficultyKey];
+
+        /* Animazione sprite alieni */
+        animTimer += dt;
+        if (animTimer > 0.4) {
+          animTimer = 0;
+          animFrame = 1 - animFrame; // alterna 0 ↔ 1
+        }
+
+        /* Conto alla rovescia del messaggio flash */
+        if (flashTimer > 0) flashTimer -= dt;
+
+        /* ── Movimento giocatore ──── */
+        if (keys.has("arrowleft") || keys.has("a"))
+          player.x = Math.max(1, player.x - 20 * dt);
+        if (keys.has("arrowright") || keys.has("d"))
+          player.x = Math.min(WIDTH - 2, player.x + 20 * dt);
+
+        /* ── Sparo giocatore ──── */
+        player.cooldown -= dt * 1000;
+        if (keys.has(" ") && player.cooldown <= 0) {
+          playerShots.push({ x: Math.round(player.x), y: player.y - 1 });
+          player.cooldown = diff.delay;
+        }
+
+        /* ── Aggiorna proiettili del giocatore ──── */
+        for (let i = playerShots.length - 1; i >= 0; i--) {
+          let s = playerShots[i];
+          s.y -= 30 * dt;
+
+          // Uscita dallo schermo
+          if (s.y < 0) { playerShots.splice(i, 1); continue; }
+
+          // Collisione con barriera
+          let b = barriers.find(b =>
+            b.hp > 0 &&
+            Math.round(s.y) === b.y &&
+            Math.round(s.x) === b.x
+          );
+          if (b) { b.hp--; playerShots.splice(i, 1); continue; }
+
+          // Collisione con alieno (sprite 5×3)
+          let a = aliens.find(a =>
+            a.alive &&
+            Math.round(s.x) >= a.x &&
+            Math.round(s.x) <  a.x + 5 &&
+            Math.round(s.y) >= a.y &&
+            Math.round(s.y) <  a.y + 3
+          );
+          if (a) {
+            a.alive = false;
+            score += 10;
+            playerShots.splice(i, 1);
+          }
+        }
+
+        /* ── Movimento della flotta aliena ──── */
+        fleet.timer += dt;
+        const alive = aliens.filter(a => a.alive);
+
+        // Tutti gli alieni eliminati → livello successivo
+        if (alive.length === 0) {
+          level++;
+          flashMessage("LIVELLO " + level);
+          setupLevel();
+          return;
+        }
+
+        if (fleet.timer > fleet.interval) {
+          fleet.timer = 0;
+          let minX = Math.min(...alive.map(a => a.x));
+          let maxX = Math.max(...alive.map(a => a.x + 5));
+
+          // Inversione direzione ai bordi, con discesa di una riga
+          if ((fleet.dir > 0 && maxX >= WIDTH - 1) ||
+              (fleet.dir < 0 && minX <= 1)) {
+            fleet.dir *= -1;
+            alive.forEach(a => a.y++);
+          } else {
+            alive.forEach(a => a.x += fleet.dir);
+          }
+        }
+
+        /* ── Spari degli alieni ──── */
+        alive.forEach(a => {
+          if (Math.random() < diff.alienShotChance) {
+            alienShots.push({ x: a.x + 2, y: a.y + 3 });
+          }
+        });
+
+        /* ── Aggiorna proiettili alieni ──── */
+        for (let i = alienShots.length - 1; i >= 0; i--) {
+          let s = alienShots[i];
+          s.y += 15 * dt;
+          let sy = Math.round(s.y), sx = Math.round(s.x);
+
+          // Uscita in basso
+          if (sy >= HEIGHT) { alienShots.splice(i, 1); continue; }
+
+          // Collisione con barriera
+          let b = barriers.find(b => b.hp > 0 && sy === b.y && sx === b.x);
+          if (b) { b.hp--; alienShots.splice(i, 1); continue; }
+
+          // Colpisce il giocatore
+          if (sy === player.y && sx === Math.round(player.x)) {
+            alienShots.splice(i, 1);
+            lives--;
+            if (lives <= 0) {
+              gameOver = true;
+            } else {
+              flashMessage("VITA PERSA!");
+            }
+          }
+        }
+
+        /* ── Game Over se la flotta raggiunge il giocatore ──── */
+        if (alive.some(a => a.y + 3 >= player.y)) gameOver = true;
+      }
+
+
+      /* ─────────────────────────────────────────────────────────────
+         render()
+         Costruisce la griglia ASCII e la scrive nel <pre>.
+         Prima riga = HUD, ultima/prima riga = bordi.
+         ───────────────────────────────────────────────────────────── */
+      function render() {
+        // Griglia vuota HEIGHT×WIDTH
+        let screen = new Array(HEIGHT).fill(0)
+          .map(() => new Array(WIDTH).fill(EMPTY));
+
+        /* HUD in prima riga */
+        const hudStr = ` PUNTI: ${score}  VITE: ${lives}  LIVELLO: ${level}  MODALITA: ${DIFFICULTIES[difficultyKey].label}`;
+        for (let i = 0; i < hudStr.length; i++) screen[0][i + 1] = hudStr[i];
+
+        /* Bordi orizzontali */
+        for (let i = 0; i < WIDTH; i++) {
+          screen[1][i]          = "=";
+          screen[HEIGHT - 1][i] = "=";
+        }
+
+        /* Barriere */
+        barriers.forEach(b => {
+          if (b.hp > 0) screen[b.y][b.x] = BARRIER_CHAR;
+        });
+
+        /* Sprite alieni */
+        aliens.forEach(a => {
+          if (!a.alive) return;
+          const sprite = ALIEN_FRAMES[animFrame][a.type];
+          for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 5; c++) {
+              if (sprite[r][c] !== " ") screen[a.y + r][a.x + c] = sprite[r][c];
+            }
+          }
+        });
+
+        /* Proiettili */
+        playerShots.forEach(s => {
+          if (s.y > 1) screen[Math.round(s.y)][Math.round(s.x)] = BULLET_PLAYER;
+        });
+        alienShots.forEach(s => {
+          if (s.y < HEIGHT - 1) screen[Math.round(s.y)][Math.round(s.x)] = BULLET_ALIEN;
+        });
+
+        /* Giocatore */
+        if (!gameOver) screen[player.y][Math.round(player.x)] = PLAYER_CHAR;
+
+        /* Converti in stringhe */
+        let output = screen.map(row => row.join(""));
+
+        /* Overlay di stato */
+        if (gameOver) output[Math.floor(HEIGHT / 2)] = centerText("!!! HAI PERSO !!!", WIDTH);
+        if (paused)   output[Math.floor(HEIGHT / 2)] = centerText("[ PAUSA ]", WIDTH);
+        if (flashTimer > 0) output[2] = centerText(flashText, WIDTH);
+
+        out.textContent = output.join("\n");
+      }
+
+
+      /* ─────────────────────────────────────────────────────────────
+         centerText(text, w)
+         Restituisce `text` centrato in una stringa di larghezza `w`.
+         ───────────────────────────────────────────────────────────── */
+      function centerText(text, w) {
+        const pad = Math.floor((w - text.length) / 2);
+        return EMPTY.repeat(pad) + text + EMPTY.repeat(w - text.length - pad);
+      }
+
+
+      /* ─────────────────────────────────────────────────────────────
+         flashMessage(msg)
+         Mostra un testo lampeggiante per 2 secondi nella riga 2.
+         ───────────────────────────────────────────────────────────── */
+      function flashMessage(msg) {
+        flashText  = msg;
+        flashTimer = 2;
+      }
+
+
+      /* ─────────────────────────────────────────────────────────────
+         togglePause()
+         Mette in pausa / riprende il gioco e aggiorna il pulsante.
+         ───────────────────────────────────────────────────────────── */
+      function togglePause() {
+        paused = !paused;
+        document.getElementById("btnPause").textContent =
+          paused ? "Riprendi" : "Pausa";
+      }
+
+
+      /* ─────────────────────────────────────────────────────────────
+         restart()
+         Reimposta punteggio, livello, vite e ricarica il livello.
+         ───────────────────────────────────────────────────────────── */
+      function restart() {
+        score    = 0;
+        level    = 1;
+        lives    = DIFFICULTIES[difficultyKey].lives;
+        gameOver = false;
+        paused   = false;
+        setupLevel();
+        flashMessage("GIOCO RIAVVIATO");
+      }
+
+
+      /* ─────────────────────────────────────────────────────────────
+         Game loop principale
+         Calcola il delta-time, aggiorna la logica e renderizza.
+         Cap a 0.1 s per evitare salti enormi dopo tab inattivi.
+         ───────────────────────────────────────────────────────────── */
+      let lastTime = performance.now();
+
+      function loop(now) {
+        const dt = Math.min(0.1, (now - lastTime) / 1000);
+        lastTime  = now;
+
+        if (!paused && !gameOver) update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+
+
+      /* ── Binding pulsanti UI ───────────────────────────────────── */
+      document.getElementById("btnPause").onclick   = togglePause;
+      document.getElementById("btnRestart").onclick = restart;
+      document.getElementById("btnEasy").onclick    = () => { difficultyKey = "easy";   restart(); };
+      document.getElementById("btnNormal").onclick  = () => { difficultyKey = "normal"; restart(); };
+      document.getElementById("btnHard").onclick    = () => { difficultyKey = "hard";   restart(); };
+
+      /** Attiva/disattiva l'animazione del tunnel */
+      document.getElementById("btnToggleBg").onclick = () => {
+        tunnelActive = !tunnelActive;
+        document.getElementById("btnToggleBg").textContent =
+          tunnelActive ? "[ Sfondo: ON ]" : "[ Sfondo: OFF ]";
+
+        if (tunnelActive) {
+          drawTunnel(); // Riavvia il loop di animazione
+        } else {
+          tunnelContainer.textContent = ""; // Svuota subito il tunnel
+        }
+      };
+
+      /* ── Avvio ───────────────────────────────────────────────── */
+      setupLevel();
+      requestAnimationFrame(loop);
+
+    })(); // fine IIFE del gioco
+
+
+/* ═══════════════════════════════════════════════════════════════
+   OPACITÀ SFONDO TUNNEL
+   Modifica TUNNEL_OPACITY (0.0 = invisibile, 1.0 = pieno)
+   ═══════════════════════════════════════════════════════════════ */
+const TUNNEL_OPACITY = 0.150; // <── cambia questo valore a piacere
+
+tunnelContainer.style.opacity = TUNNEL_OPACITY;
+
+
+    /* ═══════════════════════════════════════════════════════════════
+       AVVIO TUNNEL E GESTIONE RESIZE
+       ═══════════════════════════════════════════════════════════════ */
+
+    /** Aggiorna le dimensioni e ridisegna il tunnel al resize della finestra */
+    window.addEventListener("resize", updateTunnelSize);
+
+    // Inizializzazione
+    updateTunnelSize();
+    drawTunnel();
+  </script>
+</body>
+</html>
