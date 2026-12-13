@@ -12,9 +12,9 @@ Webrings: ItaWebring, MelonLand Surf Club, EuroRing, Webmaster Webring
 Inspiration: GeoCities, ASCII art
 
 /* SITE */
-First launched: 2026/02/03
-Last update: 2026/12/11
-Language: English
+First launched: 2026/02/03 (Y/M/D)
+Last update: 2026/12/13
+Language: English-Italian
 Standards: HTML5, CSS3, Vanilla JavaScript
 Hosting: Cloudflare
 Minecraft Server: https://mc.sansovini.it/
