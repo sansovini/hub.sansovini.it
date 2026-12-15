@@ -6,18 +6,27 @@ d.getDate().toString().padStart(2, "0") +
 (d.getMonth() + 1).toString().padStart(2, "0") +
 "/" +
 d.getFullYear();
-document.getElementById("current-date").innerText = dataString;
+
+const elData = document.getElementById("current-date");
+if (elData) {
+  elData.innerText = dataString;
+}
+
+// Funzione di supporto per aggiornare tutti gli elementi con classe o id visitor-id
+function impostaContatore(valore) {
+  document.querySelectorAll(".visitor-id, #visitor-id").forEach((el) => {
+    el.innerText = valore;
+  });
+}
 
 // Chiamata al Worker di Cloudflare
 async function aggiornaContatore() {
   try {
-    // Sostituisci questo URL con quello del tuo Worker appena creato
-    const response = await fetch('https://contatore-visite.ubisanso.workers.dev/');
+    const response = await fetch("https://contatore-visite.ubisanso.workers.dev/");
     const data = await response.json();
-
-    document.getElementById("visitor-id").innerText = data.count.toString().padStart(4, "0");
+    impostaContatore(data.count.toString().padStart(4, "0"));
   } catch (error) {
-    document.getElementById("visitor-id").innerText = "ERR!";
+    impostaContatore("ERR!");
   }
 }
 
