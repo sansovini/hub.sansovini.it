@@ -1,3 +1,5 @@
+// anche questo l'ho copiato da qualcuno su github, però non gli darò i crediti perchè a sua volta lo ha copiato da un altro e non so chi sia stato il primo
+
 export function fairyDustCursor(options) {
   let possibleColors = (options && options.colors) || [
     "#D61C59",

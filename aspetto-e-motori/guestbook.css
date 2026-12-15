@@ -1,11 +1,7 @@
-/* ============================================================
-   GUESTBOOK - stile old net
-   Sfondi presi da media.html (cambiali dalle variabili qui sotto),
-   finestre grigie con bevel stile Windows 98, nessun glow.
-   Le barre del titolo (h2) restano quelle dell'index (welcompage.css).
-   Classi .firma/.numero/.nome/.risposta sono generate dal JS:
+/*
+   Le classi .firma/.numero/.nome/.risposta sono generate dal JS:
    non rinominarle.
-   ============================================================ */
+*/
 
 .gbp {
   /* --- sfondi: scegli dalla lista di media.html (immagini/sfondi/) --- */

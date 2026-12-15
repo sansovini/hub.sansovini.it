@@ -8,8 +8,6 @@
    Pagine del blog
         <div class="btns"></div>      (data-bottoni e' facoltativo)
         <script src=".../bottoni.js" defer></script>   (prima o dopo blog.js, indifferente)
-      Qui sono le cornici di blog.js a riempire il primo .btns, leggendo
-      window.BLOG_BOTTONI_HTML, che questo file definisce.
 */
 
 (function () {

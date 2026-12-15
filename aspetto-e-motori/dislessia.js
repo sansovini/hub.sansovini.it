@@ -1,19 +1,15 @@
-/* =====================================================================
-   dislessia.js - simulazione della dislessia (typoglycemia)
+/*
    Adattato da "Dsxyliea" di GEON (geon.github.io, 2016-03-03)
 
    Come funziona: ogni tanto alcune parole (tra quelle visibili sullo
    schermo) cambiano per un attimo, con due lettere interne scambiate tra
-   loro, poi tornano subito com'erano. Quante parole sono disturbate
-   insieme dipende da quanto testo si vede: poche sulle pagine corte,
-   di piu' su quelle lunghe. Il testo e' sempre ricalcolato a partire
-   dall'originale, quindi non puo' degradarsi nel tempo.
+   loro, poi tornano subito com'erano.
 
-   - parte sempre da solo (ON) a pagina caricata
+   - parte sempre da solo a pagina caricata
    - con <a id="dislessia-toggle"> nella pagina, il click lo spegne e lo
      riaccende, esempio:
        [ <A HREF="#" ID="dislessia-toggle">DYSLEXIA: ON</A> ]
-   ===================================================================== */
+*/
 (function () {
   'use strict';
 

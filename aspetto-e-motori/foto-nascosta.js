@@ -1,4 +1,4 @@
-// Foto nascosta: tutto in un file (stile, immagine e movimento)
+// questo è un easteregg nell'index, quando passi sopra con il mouse questa immagine si ingrandisce verso il centro dello schermo
 (() => {
   const colonna = document.querySelector("aside.col"); // colonna del guestbook
   if (!colonna) return;

@@ -1,4 +1,4 @@
-// Data e Visitatore
+// Data e Visitatore, usa un worker di cloudflare per registrare semplicemente un numero, che aumenta di uno ogni volta che qualcuno carica una pagina contenente questo script. Conta anche i bot ovviamente, e non registrando nessun IP se si apre la pagina più volte di fila lo considera ogni volta un evento
 const d = new Date();
 const dataString =
 d.getDate().toString().padStart(2, "0") +
@@ -12,14 +12,12 @@ if (elData) {
   elData.innerText = dataString;
 }
 
-// Funzione di supporto per aggiornare tutti gli elementi con classe o id visitor-id
 function impostaContatore(valore) {
   document.querySelectorAll(".visitor-id, #visitor-id").forEach((el) => {
     el.innerText = valore;
   });
 }
 
-// Chiamata al Worker di Cloudflare
 async function aggiornaContatore() {
   try {
     const response = await fetch("https://contatore-visite.ubisanso.workers.dev/");

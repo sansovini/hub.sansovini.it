@@ -1,6 +1,4 @@
-/* lingua.js - da caricare nell'<head>, SENZA defer.
-   Inglese di default; italiano se la lingua principale del browser e' l'italiano.
-   La scelta fatta a mano (bottoni data-lingua) viene ricordata. */
+/* Inglese è di default, italiano se la lingua principale del browser e' l'italiano. */
 (function () {
   var radice = document.documentElement, scelta = null;
   try { scelta = localStorage.getItem("lingua"); } catch (e) {}

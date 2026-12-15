@@ -1,4 +1,4 @@
-/* ===== SIGNATURE WALL ===== */
+/* praticamente questo script mi firma il guestbook, prima di mandarlo al database elimina eventuali codici */
 const API = "https://hub.sansovini.it/api/guestbook";
 const W = 76, PER = 15, MAXMSG = 280;
 

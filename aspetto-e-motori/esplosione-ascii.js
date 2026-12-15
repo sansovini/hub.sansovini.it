@@ -1,4 +1,6 @@
-/* ============================================================================
+/*
+ * una bruttura mai vista prima, lo ammetto è proprio brutto, non perderò nemmeno altro tempo per migliorarlo con l'ia
+ *
  * esplosione-ascii.js
  * Effetto di esplosione in ASCII art da utilizzare come sfondo
  * id="matrix-canvas"
