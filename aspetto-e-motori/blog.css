@@ -27,11 +27,10 @@ img{display:block;max-width:100%;height:auto}
 .win p{margin:0 0 14px;overflow-wrap:break-word}
 .win p:last-child{margin-bottom:0}
 
-.testata{text-align:center;border:3px double var(--linea);padding:16px 18px}
-.testata h1{margin:0;color:var(--giallo);font:bold clamp(1.7rem,7vw,2.8rem)/1.2 "Courier New",monospace;
-  text-shadow:3px 3px 0 var(--blu-scuro)}
+.testata{text-align:center;padding-top:10px;padding-bottom:10px}
+.testata h1{margin:0;color:var(--crema);font:normal 1.8rem/1.3 "Times New Roman",Times,serif}
 .testata p{color:var(--muto);font-size:13px}
-.briciole{font:bold 14px "Courier New",monospace}
+.briciole{font:14px "Times New Roman",Times,serif}
 .briciole a{margin:0 8px}
 
 /* foto */
@@ -44,6 +43,8 @@ a.foto:hover img,a.foto:focus-visible img{border-color:var(--giallo)}
 
 /* parte iniziale: foto e disegno affiancati */
 .coppia{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin-top:18px}
+
+.coppia figure img{width:100%;max-height:none;aspect-ratio:4/5;object-fit:contain;background:#fff}
 
 /* sezioni con una foto: testo e immagine affiancati */
 .affianco{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}

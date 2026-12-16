@@ -13,7 +13,7 @@ Inspiration: GeoCities, ASCII art
 
 /* SITE */
 First launched: 2026/02/03 (Y/M/D)
-Last update: 2026/12/15
+Last update: 2026/12/16
 Language: English-Italian
 Standards: HTML5, CSS3, Vanilla JavaScript
 Hosting: Cloudflare
