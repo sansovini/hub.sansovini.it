@@ -1,0 +1,32 @@
+/* TEAM */
+Creator: Suroky
+Role: Webmaster, archivist, ascii artist, Furry
+Site: https://hub.sansovini.it/
+Main site: https://www.sansovini.it/
+GitHub: https://github.com/sansovini
+Contact: https://www.sansovini.it/contattami
+Location: Italy
+
+/* THANKS */
+Webrings: ItaWebring, MelonLand Surf Club, EuroRing, Webmaster Webring
+Inspiration: GeoCities, ASCII art
+
+/* SITE */
+First launched: 2026/02/03 (Y/M/D)
+Last update: 2026/12/17
+Language: English-Italian
+Standards: HTML5, CSS3, Vanilla JavaScript
+Hosting: Cloudflare
+Minecraft Server: https://mc.sansovini.it/
+License: Original ASCII art and GIFs are released under CC0 (Public Domain). Feel free to save, use, and remix my ASCII art, animations and GIFs on your own site. Credit is appreciated, though not required.
+
+/* EASTER EGGS */
+https://hub.sansovini.it/ascii/blog/post/mici-e-miceti
+
+
+  ____                  _
+ / ___| _   _ _ __ ___ | | ___   _
+ \___ \| | | | '__/ _ \| |/ / | | |
+  ___) | |_| | | | (_) |   <| |_| |
+ |____/ \__,_|_|  \___/|_|\_\\__, |
+                             |___/

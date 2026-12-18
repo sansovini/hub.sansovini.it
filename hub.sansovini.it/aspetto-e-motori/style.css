@@ -1,0 +1,351 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000; /* Sfondo nero di base */
+  color: #00ff00;
+  font-family: "Courier New", monospace;
+  overflow-x: hidden;
+  /* Effetto bagliore fosfori sul testo */
+  text-shadow: 0 0 2px rgba(0, 255, 0, 0.8);
+  overflow: hidden; /* Evita lo scroll della pagina */
+}
+
+/* EFFETTO SCANLINES SCHERMO CRT (Sopra a tutto) */
+body::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.03),
+      rgba(0, 255, 0, 0.01),
+      rgba(0, 0, 255, 0.03)
+    );
+  z-index: 999; /* Sopra ogni cosa */
+  background-size:
+    100% 3px,
+    3px 100%;
+  pointer-events: none;
+}
+
+/* CONTENUTO ARCHIVIO (In primo piano) */
+#archive-content {
+  position: relative;
+  z-index: 10; /* Davanti al canvas */
+  background: rgba(0, 0, 0, 0.4);
+  min-height: 100vh;
+}
+
+/* STILI GENERALI */
+a {
+  color: #00ff00;
+  text-decoration: none;
+}
+a:hover {
+  background-color: #00ff00;
+  color: #000000;
+  text-shadow: none;
+}
+
+blink {
+  animation: blinker 1s steps(2, start) infinite;
+}
+@keyframes blinker {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* immagine in basso a destra */
+.immagine-ascii-destra {
+  position: fixed;
+  bottom: 15px;
+  right: 20px;
+  z-index: 100;
+  color: #008800;
+  font-size: 11px;
+  text-align: right;
+  pointer-events: none;
+  opacity: 0.7;
+  line-height: 1.2;
+}
+
+/* immagine in basso a sinistra */
+.immagine-ascii-sinistra {
+  position: fixed;
+  bottom: 15px;
+  left: 20px;
+  z-index: 100;
+  color: #008800;
+  font-size: 11px;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0.7;
+  line-height: 1.2;
+}
+
+/* immagine in basso a destra versione animata */
+.immagine-ascii-destra-animata {
+  /* MODULATORE OPACITà */
+  --opacita-finale: 0.9; /* Trasparenza all'arrivo: 0.0 (invisibile) a 1.0 (solido) */
+
+  position: fixed;
+  bottom: 15px;
+  right: 20px;
+  z-index: 100;
+  color: #008800;
+  font-size: 11px;
+  text-align: right;
+  pointer-events: none;
+  opacity: 0; /* Parte da 0 e viene gestito dall'animazione */
+  line-height: 1.2;
+
+  /* NOTA: la velocità dell'animazione è 4s */
+  animation: dissolvenza var(--velocita, 4s) cubic-bezier(0.25, 1, 0.5, 1)
+    forwards;
+}
+
+/* Animazione: Solo Dissolvenza (Fade-in) */
+@keyframes dissolvenza {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: var(--opacita-finale);
+  }
+}
+
+/* Mano destra ANIMATA */
+.immagine-ascii-sinistra-animata {
+  /* --- MODULATORE DI VELOCITÀ --- */
+  --velocita: 35s; /* Modifica questo valore
+    /* ------------------------------ */
+
+  position: fixed;
+  bottom: 15px;
+  left: 0;
+  z-index: 100;
+  color: #008800;
+  font-size: 11px;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0.7;
+  line-height: 1.2;
+  white-space: nowrap; /* Impedisce all'ASCII di rompersi su più righe */
+
+  /*  Animazione */
+  animation: entra-e-fermati var(--velocita) cubic-bezier(0.25, 1, 0.5, 1)
+    forwards;
+}
+
+/* Animazione: parte completamente fuori a sinistra (-100%) e si ferma a 0 (allineato a sinistra) */
+@keyframes entra-e-fermati {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* ============================================ */
+/* DA QUI IN POI LE COSE SPECIFICHE PER LE VARIE PAGINE! */
+/* ============================================ */
+
+/* SFONDO COSTELLAZIONE */
+#costellazione {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+  white-space: pre;
+  overflow: hidden;
+}
+
+/* Stile per il tabellone del gioco Snake TRASPARENTE */
+#game-board {
+  display: inline-block;
+  line-height: 10px;
+  letter-spacing: 2px;
+  background: transparent;
+  border: 0px solid rgba(0, 85, 0, 0.5);
+  color: #00ff00;
+}
+
+/* 1. SFONDO MATRIX  */
+#matrix-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* Assicura che sia dietro tutto */
+  pointer-events: none; /* Fondamentale: permette di cliccare sui link sotto */
+}
+
+/* SFONDO FIAMMA ASCII */
+/* Posizionamento dell'animazione sempre sul fondo ed annullamento effetti grafici schermo CRT nella fiamma */
+#fire-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  text-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Spinge il contenuto pre verso il basso */
+}
+
+#fire-output {
+  margin: 0;
+  white-space: pre;
+  line-height: 1;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 15px;
+  display: block;
+  opacity: 1; /* <-- opacità della fiamma (non funziona, fixato in basso, ma lo tengo per sicurezza chenonsisamai) */
+  text-shadow: none !important; /* toglie l'alone verde dalla fiamma */
+  color: #fff;
+}
+
+#fire-output span {
+  text-shadow: none !important;
+}
+
+/* Overlay Scanlines (effetto schermo CRT) */
+body::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.03),
+      rgba(0, 255, 0, 0.01),
+      rgba(0, 0, 255, 0.03)
+    );
+  z-index: 999;
+  background-size:
+    100% 3px,
+    3px 100%;
+  pointer-events: none;
+}
+
+/* CONFIGURAZIONE CONTROLLO AUTOMATICO */
+
+.terminal-body {
+  padding: 20px;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.line {
+  opacity: 0;
+  animation: appear 0.7s forwards;
+}
+
+.line:nth-child(1) {
+  animation-delay: 0.6s;
+}
+.line:nth-child(2) {
+  animation-delay: 5s;
+}
+.line:nth-child(3) {
+  animation-delay: 6.2s;
+}
+.line:nth-child(4) {
+  animation-delay: 10.9s;
+}
+.line:nth-child(5) {
+  animation-delay: 11.2s;
+}
+
+.cursor {
+  display: inline-block;
+  width: 10px;
+  background: #ff5f56;
+  margin-left: 4px;
+  animation: blink 1s infinite;
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+
+/* ============================================ */
+/* VERSIONE PER PICCOLI SCHERMI (telefoni)      */
+/* Fuori dalla media query il desktop NON cambia */
+/* ============================================ */
+
+/* Il blocco "mobile" è nascosto di default (quindi invisibile su desktop) */
+.only-mobile {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  /* Nasconde le tabelle ASCII larghe e mostra quelle strette */
+  .only-desktop {
+    display: none;
+  }
+  .only-mobile {
+    display: block;
+  }
+
+  /* Sul desktop il body ha overflow:hidden; sul telefono serve lo scroll */
+  html,
+  body {
+    overflow-y: auto;
+  }
+
+  /* Le cornici ASCII fisse in basso coprirebbero il testo */
+  .immagine-ascii-destra,
+  .immagine-ascii-sinistra,
+  .immagine-ascii-destra-animata,
+  .immagine-ascii-sinistra-animata {
+    display: none;
+  }
+
+  /* 38 caratteri per riga: il font si adatta alla larghezza dello schermo.
+     (#costellazione è esclusa: ha la sua dimensione) */
+  #archive-content pre:not(#costellazione) {
+    font-size: min(14px, 4vw);
+    line-height: 1.35;
+    margin: 0.6em 0;
+  }
+}

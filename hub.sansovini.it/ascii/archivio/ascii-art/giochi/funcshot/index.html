@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FuncShot</title>
+<link rel="icon" type="image/png" href="https://hub.sansovini.it/images/funcshot.png">
+<link rel="shortcut icon" href="https://hub.sansovini.it/images/funcshot.png">
+
+    <!-- mathjs e html2canvas  -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f3efe6;
+            color: #3e3a36;
+            font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic', system-ui, -apple-system, sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.5s ease;
+        }
+
+        /* corpo in modalità notturna */
+        body.night-mode {
+            background: #1a1614;
+            color: #d4cdc4;
+        }
+
+        #app-layout {
+            display: flex;
+            flex-direction: column;
+            height: 96vh;
+            max-width: 1000px;
+            width: 100%;
+            padding: 20px 24px 20px 24px;
+            background: #f8f5ee;
+            border-radius: 32px 32px 24px 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e2dad0;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        body.night-mode #app-layout {
+            background: #231f1b;
+            border-color: #3d3530;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ============================================================
+           SWITCH NOTTURNO (in alto a destra)
+           ============================================================ */
+        .night-switch-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .night-switch-label {
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: #7f756a;
+            transition: color 0.4s ease;
+            font-weight: 300;
+        }
+
+        body.night-mode .night-switch-label {
+            color: #a89888;
+        }
+
+        .night-switch {
+            width: 50px;
+            height: 26px;
+            background: #d6cdc0;
+            border-radius: 40px;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.4s ease;
+            border: 1px solid #bcb0a0;
+            flex-shrink: 0;
+        }
+
+        body.night-mode .night-switch {
+            background: #3d3530;
+            border-color: #5a4f47;
+        }
+
+        .night-switch .knob {
+            width: 20px;
+            height: 20px;
+            background: #fcf9f2;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: all 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border: 1px solid #bcb0a0;
+        }
+
+        body.night-mode .night-switch .knob {
+            left: 26px;
+            background: #ede6db;
+            border-color: #5a4f47;
+        }
+
+        .night-switch .knob::after {
+            content: "";
+            font-size: 11px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.3;
+            transition: opacity 0.4s ease;
+        }
+
+        body.night-mode .night-switch .knob::after {
+            content: "";
+            opacity: 0.6;
+        }
+
+        
+        .app-header {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            padding: 0 4px 12px 4px;
+            border-bottom: 1px dashed #d6cdc0;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            transition: border-color 0.4s ease;
+        }
+
+        body.night-mode .app-header {
+            border-bottom-color: #3d3530;
+        }
+
+        .app-header h1 {
+            font-size: 1.9rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            color: #4d463e;
+            font-family: 'Times New Roman', 'Yu Mincho', serif;
+            border-right: 1px solid #d6cdc0;
+            padding-right: 18px;
+            margin: 0;
+            line-height: 1.2;
+            text-shadow: 0 1px 0 #fff9f0;
+            transition: all 0.4s ease;
+        }
+
+        body.night-mode .app-header h1 {
+            color: #d4cdc4;
+            border-right-color: #3d3530;
+            text-shadow: 0 1px 0 #2a2520;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #7f756a;
+            font-weight: 300;
+            letter-spacing: 2px;
+            background: #ede8de;
+            padding: 4px 14px 4px 14px;
+            border-radius: 40px;
+            display: inline-block;
+            font-family: 'Segoe UI', 'Hiragino Sans', sans-serif;
+            border: 1px solid #d6cdc0;
+            transition: all 0.4s ease;
+        }
+
+        body.night-mode .subtitle {
+            color: #b8aa9a;
+            background: #2f2924;
+            border-color: #3d3530;
+        }
+
+        /* canvas – come un piccolo schermo CRT / carta da disegno */
+        .canvas-container {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #d9d2c5;
+            border-radius: 20px;
+            padding: 12px;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.04), 0 2px 10px rgba(0, 0, 0, 0.02);
+            border: 1px solid #d0c6b8;
+            margin-bottom: 14px;
+            transition: all 0.4s ease;
+        }
+
+        body.night-mode .canvas-container {
+            background: #2a2520;
+            border-color: #3d3530;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        #gameCanvas {
+            width: 100%;
+            height: 100%;
+            max-width: 800px;
+            max-height: 550px;
+            object-fit: contain;
+            background: #2f2a24;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #bcb0a0;
+            transition: all 0.4s ease;
+        }
+
+        body.night-mode #gameCanvas {
+            background: #0d0b0a;
+            border-color: #3d3530;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* footer / terminale – stile "taccuino" */
+        #terminal-interface {
+            background: #f4efe6;
+            border-radius: 28px;
+            padding: 14px 22px;
+            border: 1px solid #d6cdc0;
+            box-shadow: inset 0 1px 4px #fffcf5, 0 2px 6px rgba(0, 0, 0, 0.02);
+            backdrop-filter: blur(2px);
+            transition: all 0.4s ease;
+        }
+
+        body.night-mode #terminal-interface {
+            background: #2a2520;
+            border-color: #3d3530;
+            box-shadow: inset 0 1px 4px #1f1b18, 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .prompt {
+            font-family: 'Times New Roman', 'Yu Mincho', serif;
+            font-weight: 400;
+            font-size: 1.2rem;
+            color: #6b6256;
+            letter-spacing: 1px;
+            padding-right: 4px;
+            border-right: 1px solid #d6cdc0;
+            padding-right: 12px;
+            transition: all 0.4s ease;
+        }
+
+        body.night-mode .prompt {
+            color: #b8aa9a;
+            border-right-color: #3d3530;
+        }
+
+        #functionInput {
+            flex: 1;
+            min-width: 180px;
+            font-family: 'Courier New', 'Source Code Pro', monospace;
+            font-size: 1rem;
+            padding: 10px 16px;
+            border: 1px solid #d0c4b6;
+            border-radius: 40px;
+            background: #fcf9f2;
+            color: #3d3630;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.01);
+            transition: all 0.4s ease;
+        }
+
+        body.night-mode #functionInput {
+            background: #1f1b18;
+            border-color: #3d3530;
+            color: #d4cdc4;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        #functionInput:focus {
+            outline: none;
+            border-color: #b8a692;
+            background: #ffffff;
+            box-shadow: 0 0 0 2px #e2d7ca;
+        }
+
+        body.night-mode #functionInput:focus {
+            border-color: #6a5d52;
+            background: #2a2520;
+            box-shadow: 0 0 0 2px #3d3530;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            font-family: 'Segoe UI', 'Hiragino Sans', sans-serif;
+            font-weight: 400;
+            font-size: 0.9rem;
+            padding: 8px 18px;
+            border-radius: 40px;
+            border: 1px solid #d0c4b6;
+            background: #fcf9f2;
+            color: #4d463e;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+            letter-spacing: 0.3px;
+            background: #f4efe6;
+        }
+
+        body.night-mode button {
+            background: #2f2924;
+            border-color: #3d3530;
+            color: #d4cdc4;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            background: #e9e0d4;
+            border-color: #b8a692;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        body.night-mode button:hover {
+            background: #3d3530;
+            border-color: #5a4f47;
+        }
+
+        button:active {
+            transform: scale(0.97);
+            background: #ddd2c4;
+        }
+
+        body.night-mode button:active {
+            background: #4d443d;
+        }
+
+        .btn-primary {
+            background: #b7aa9a;
+            border-color: #a69684;
+            color: #2f2a24;
+            font-weight: 500;
+        }
+
+        body.night-mode .btn-primary {
+            background: #5a4f47;
+            border-color: #6a5d52;
+            color: #f0ebe4;
+        }
+
+        .btn-primary:hover {
+            background: #a89784;
+            border-color: #8f7e6b;
+        }
+
+        body.night-mode .btn-primary:hover {
+            background: #6a5d52;
+            border-color: #7f6f62;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: #d0c4b6;
+            padding: 8px 16px;
+            font-size: 1rem;
+        }
+
+        body.night-mode .btn-outline {
+            border-color: #3d3530;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: #ede8de;
+        }
+
+        body.night-mode .btn-outline:hover {
+            background: #2f2924;
+        }
+
+        /* HELP OVERLAY – stile carta / shikishi */
+        #helpOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(60, 50, 40, 0.3);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: background 0.4s ease;
+        }
+
+        body.night-mode #helpOverlay {
+            background: rgba(10, 8, 6, 0.7);
+        }
+
+        #helpOverlay.hidden {
+            display: none;
+        }
+
+        .overlay-content {
+            background: #f8f3ea;
+            width: 92%;
+            max-width: 780px;
+            max-height: 80vh;
+            border-radius: 32px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #d6cdc0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        body.night-mode .overlay-content {
+            background: #231f1b;
+            border-color: #3d3530;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .overlay-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 28px;
+            border-bottom: 1px dashed #d6cdc0;
+            transition: border-color 0.4s ease;
+        }
+
+        body.night-mode .overlay-header {
+            border-bottom-color: #3d3530;
+        }
+
+        .overlay-header h2 {
+            font-family: 'Times New Roman', 'Yu Mincho', serif;
+            font-weight: 400;
+            font-size: 1.5rem;
+            color: #4d463e;
+            letter-spacing: 2px;
+            margin: 0;
+            transition: color 0.4s ease;
+        }
+
+        body.night-mode .overlay-header h2 {
+            color: #d4cdc4;
+        }
+
+        #closeOverlay {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: #7f756a;
+            cursor: pointer;
+            padding: 0 8px;
+            line-height: 1;
+            transition: all 0.3s ease;
+        }
+
+        body.night-mode #closeOverlay {
+            color: #a89888;
+        }
+
+        #closeOverlay:hover {
+            color: #4d3e32;
+            transform: rotate(90deg);
+        }
+
+        body.night-mode #closeOverlay:hover {
+            color: #d4cdc4;
+        }
+
+        .grid-help {
+            padding: 24px 28px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px 30px;
+        }
+
+        @media (max-width: 640px) {
+            .grid-help {
+                grid-template-columns: 1fr;
+            }
+            .input-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .controls {
+                justify-content: center;
+            }
+            .night-switch-wrapper {
+                top: 12px;
+                right: 16px;
+            }
+            .app-header h1 {
+                font-size: 1.5rem;
+                padding-right: 12px;
+            }
+        }
+
+        .help-card h3 {
+            font-family: 'Times New Roman', 'Yu Mincho', serif;
+            font-weight: 400;
+            font-size: 1.1rem;
+            color: #5f5548;
+            border-bottom: 1px solid #d6cdc0;
+            padding-bottom: 6px;
+            margin: 0 0 16px 0;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+        }
+
+        body.night-mode .help-card h3 {
+            color: #b8aa9a;
+            border-bottom-color: #3d3530;
+        }
+
+        .example-item {
+            margin-bottom: 20px;
+        }
+
+        .example-item code {
+            background: #ede8de;
+            color: #3d3630;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            border: 1px solid #d6cdc0;
+            display: inline-block;
+            transition: all 0.4s ease;
+        }
+
+        body.night-mode .example-item code {
+            background: #2f2924;
+            color: #d4cdc4;
+            border-color: #3d3530;
+        }
+
+        .example-item .desc {
+            display: block;
+            margin: 6px 0 8px 0;
+            font-size: 0.85rem;
+            color: #7f756a;
+            font-weight: 300;
+            transition: color 0.4s ease;
+        }
+
+        body.night-mode .example-item .desc {
+            color: #a89888;
+        }
+
+        .mini-graph {
+            background: #2f2a24;
+            border-radius: 12px;
+            display: block;
+            width: 100%;
+            border: 1px solid #bcb0a0;
+            transition: all 0.4s ease;
+        }
+
+        body.night-mode .mini-graph {
+            border-color: #3d3530;
+            background: #0d0b0a;
+        }
+
+        /* NOTIFICATION – stile "biglietto" */
+        #gameNotificationOverlay {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        #gameNotificationOverlay:not(.hidden) {
+            display: block;
+        }
+
+        #gameNotificationOverlay > div {
+            background: #f4efe6;
+            border: 1px solid #d0c4b6;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
+            padding: 18px 22px;
+            border-radius: 24px;
+            max-width: 300px;
+            color: #3e3a36;
+            font-family: 'Segoe UI', 'Hiragino Sans', sans-serif;
+            pointer-events: auto;
+            backdrop-filter: blur(4px);
+            background: rgba(248, 243, 234, 0.9);
+            transition: all 0.4s ease;
+        }
+
+        body.night-mode #gameNotificationOverlay > div {
+            background: rgba(30, 26, 22, 0.95);
+            border-color: #3d3530;
+            color: #d4cdc4;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        #notificationTitle {
+            margin: 0 0 6px 0;
+            font-family: 'Times New Roman', 'Yu Mincho', serif;
+            font-weight: 400;
+            font-size: 1.1rem;
+            color: #5f5548;
+            letter-spacing: 1px;
+            transition: color 0.4s ease;
+        }
+
+        body.night-mode #notificationTitle {
+            color: #b8aa9a;
+        }
+
+        #notificationMessage {
+            margin: 0 0 14px 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #4d463e;
+            transition: color 0.4s ease;
+        }
+
+        body.night-mode #notificationMessage {
+            color: #c4bbb0;
+        }
+
+        #closeNotificationButton {
+            background: transparent;
+            border: 1px solid #b8a692;
+            color: #4d463e;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #ede8de;
+        }
+
+        body.night-mode #closeNotificationButton {
+            border-color: #5a4f47;
+            color: #d4cdc4;
+            background: #2f2924;
+        }
+
+        #closeNotificationButton:hover {
+            background: #e2d7ca;
+            border-color: #a69684;
+        }
+
+        body.night-mode #closeNotificationButton:hover {
+            background: #3d3530;
+            border-color: #6a5d52;
+        }
+
+        /* piccolo tocco: decorazione */
+        .app-header::after {
+            content: "◌";
+            margin-left: auto;
+            color: #d6cdc0;
+            font-size: 1.4rem;
+            opacity: 0.6;
+            transition: color 0.4s ease;
+        }
+
+        body.night-mode .app-header::after {
+            color: #3d3530;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app-layout">
+
+    <!-- SWITCH NOTTURNO in alto a destra -->
+    <div class="night-switch-wrapper">
+        <span class="night-switch-label">Modalità Notte</span>
+        <div class="night-switch" id="nightSwitch" role="button" tabindex="0" aria-label="Toggle night mode">
+            <div class="knob"></div>
+        </div>
+        <span class="night-switch-label"></span>
+    </div>
+
+    <header class="app-header">
+        <h1>FuncShot</h1>
+        <span class="subtitle">Giochi Matematici</span>
+    </header>
+
+    <main class="canvas-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+    </main>
+
+    <footer id="terminal-interface">
+        <div class="input-row">
+            <label for="functionInput" class="prompt">f(x) =</label>
+            <input type="text" id="functionInput" placeholder="sin(x) * 2" autocomplete="off" autofocus />
+            <div class="controls">
+                <button id="fireButton" class="btn-primary">Esegui</button>
+                <button id="solveButton" class="btn-secondary">Risolvi</button>
+                <button id="helpButton" class="btn-outline" title="Formulario">?</button>
+                <button id="btn-cattura" class="btn-secondary">Condividi</button>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- HELP OVERLAY -->
+<div id="helpOverlay" class="hidden">
+    <div class="overlay-content">
+        <div class="overlay-header">
+            <h2>Tabulario delle funzioni</h2>
+            <button id="closeOverlay">✕</button>
+        </div>
+        <div class="grid-help">
+            <div class="help-card">
+                <h3>Polinomi & radici</h3>
+                <div class="example-item">
+                    <code>0.05 * x^2 + 0.1 * x</code>
+                    <span class="desc">parabola convessa</span>
+                    <canvas id="canvas-parabola" width="180" height="100" class="mini-graph"></canvas>
+                </div>
+                <div class="example-item">
+                    <code>sqrt(x)</code>
+                    <span class="desc">radice quadrata</span>
+                    <canvas id="canvas-sqrt" width="180" height="100" class="mini-graph"></canvas>
+                </div>
+            </div>
+            <div class="help-card">
+                <h3>Trigonometria</h3>
+                <div class="example-item">
+                    <code>sin(x) * 2</code>
+                    <span class="desc">onda sinusoidale</span>
+                    <canvas id="canvas-sin" width="180" height="100" class="mini-graph"></canvas>
+                </div>
+                <div class="example-item">
+                    <code>tan(x)</code>
+                    <span class="desc">tangente</span>
+                    <canvas id="canvas-tan" width="180" height="100" class="mini-graph"></canvas>
+                </div>
+            </div>
+            <div class="help-card">
+                <h3>Esponenziali</h3>
+                <div class="example-item">
+                    <code>exp(x)</code>
+                    <span class="desc">crescita rapida</span>
+                    <canvas id="canvas-exp" width="180" height="100" class="mini-graph"></canvas>
+                </div>
+                <div class="example-item">
+                    <code>abs(x)</code>
+                    <span class="desc">valore assoluto</span>
+                    <canvas id="canvas-abs" width="180" height="100" class="mini-graph"></canvas>
+                </div>
+            </div>
+            <div class="help-card">
+                <h3>Avanzate</h3>
+                <div class="example-item">
+                    <code>x &lt; 0 ? -2 : 2</code>
+                    <span class="desc">gradino</span>
+                    <canvas id="canvas-step" width="180" height="100" class="mini-graph"></canvas>
+                </div>
+                <div class="example-item">
+                    <code>sin(x) / x</code>
+                    <span class="desc">onda smorzata</span>
+                    <canvas id="canvas-sinc" width="180" height="100" class="mini-graph"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div id="gameNotificationOverlay" class="hidden">
+    <div>
+        <h2 id="notificationTitle">NOTIFICHE</h2>
+        <p id="notificationMessage"></p>
+        <button id="closeNotificationButton">OK (INVIO)</button>
+    </div>
+</div>
+
+<!-- scripts (stessa struttura, ma con il nuovo stile) -->
+<script src="js/mathEngine.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/gameMap.js"></script>
+<script src="js/solver.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+    // ============================================================
+    // SWITCH NOTTURNO
+    // ============================================================
+    const switchEl = document.getElementById('nightSwitch');
+    const bodyEl = document.body;
+
+    // Carica lo stato salvato
+    const savedMode = localStorage.getItem('funcshot-night-mode');
+    if (savedMode === 'true') {
+        bodyEl.classList.add('night-mode');
+    }
+
+    switchEl.addEventListener('click', function(e) {
+        e.stopPropagation();
+        bodyEl.classList.toggle('night-mode');
+        const isNight = bodyEl.classList.contains('night-mode');
+        localStorage.setItem('funcshot-night-mode', isNight);
+    });
+
+    // Supporto per tastiera (accessibilità)
+    switchEl.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            switchEl.click();
+        }
+    });
+
+    // ============================================================
+    // SCREENSHOT (come da originale)
+    // ============================================================
+    document.getElementById('btn-cattura').addEventListener('click', function() {
+        const target = document.getElementById('app-layout');
+        html2canvas(target, { useCORS: true }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = 'funcshot_lofi.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+    });
+</script>
+
+</body>
+</html>

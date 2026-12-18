@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="https://hub.sansovini.it/media/immagini/favicon.ico">
+  <link rel="shortcut icon" href="https://www.sansovini.it/media/immagini/favicon.ico">
+  <title>Archivio Media</title>
+  <style>
+    body {
+      background-color: #000000;
+      background-image: url("https://hub.sansovini.it/media/immagini/sfondi/stelle3.webp");
+      background-repeat: repeat;
+      color: #e0e0e0;
+      font-family: "Times New Roman", Times, serif;
+      margin: 0;
+      padding: 16px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #ffff00;
+      font-size: 28px;
+      margin: 8px 0 4px 0;
+      text-shadow: 2px 2px #000080;
+      letter-spacing: 1px;
+    }
+
+    h2.section-title {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 16px;
+      color: #00ffff;
+      margin: 18px 0 8px 0;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #00ffff;
+      margin-bottom: 14px;
+    }
+
+    hr {
+      border: 0;
+      height: 2px;
+      background: #808080;
+      margin: 14px auto;
+      max-width: 900px;
+    }
+
+    .tabs {
+      margin: 14px 0;
+    }
+
+    .tab-btn {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 14px;
+      font-weight: bold;
+      background-color: #c0c0c0;
+      color: #000000;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      padding: 5px 14px;
+      margin: 3px;
+      cursor: pointer;
+    }
+
+    .tab-btn:active,
+    .tab-btn.active {
+      background-color: #000080;
+      color: #ffff00;
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+    }
+
+    .tab-content {
+      display: none;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .list-animazioni {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      padding: 10px 0;
+    }
+
+    .list-animazioni img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      cursor: pointer;
+    }
+
+    .list-immagini {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      padding: 10px 0;
+    }
+
+    .list-immagini img {
+      max-width: 180px;
+      max-height: 140px;
+      object-fit: contain;
+      cursor: pointer;
+    }
+
+    .list-bottoni,
+    .list-blinkie {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+    }
+
+    .list-bottoni img,
+    .list-blinkie img {
+      image-rendering: pixelated;
+      cursor: pointer;
+    }
+
+    #status {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #00ff00;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      color: #a0a0a0;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Media Collection</h1>
+  <div class="subtitle">collection of images and animations</div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-target="animazioni">[ Animazioni (<span id="count-animazioni">0</span>) ]</button>
+    <button class="tab-btn" data-target="immagini">[ Foto (<span id="count-immagini">0</span>) ]</button>
+    <button class="tab-btn" data-target="bottoni">[ Bottoni &amp; Blinkie (<span id="count-bottoni">0</span>) ]</button>
+  </div>
+
+  <div id="status">&nbsp;</div>
+
+
+
+  <div id="animazioni" class="tab-content active">
+    <div class="list-animazioni" id="list-animazioni"></div>
+  </div>
+
+  <div id="immagini" class="tab-content">
+    <div class="list-immagini" id="list-immagini"></div>
+  </div>
+
+  <div id="bottoni" class="tab-content">
+    <h2 class="section-title">:: Bottoni (<span id="subcount-bottoni">0</span>) ::</h2>
+    <div class="list-bottoni" id="list-bottoni"></div>
+
+
+
+    <h2 class="section-title">:: Blinkie (<span id="subcount-blinkie">0</span>) ::</h2>
+    <div class="list-blinkie" id="list-blinkie"></div>
+  </div>
+
+
+
+  <footer>
+
+  </footer>
+
+  <script>
+    const mediaData = {
+      animazioni: {
+        basePath: "animazioni/",
+        files: [
+          "albero1.webp", "alieno1.webp", "alieno2.webp", "animazione1.webp", "animazione2.webp",
+          "animazione3.webp", "animazione4.webp", "bandiera1.webp", "bandiera2.webp", "disco-music.gif",
+          "freccia1.webp", "freccia2.webp", "fulmine1.webp", "fulmine2.webp", "gatto1.webp",
+          "gatto2.webp", "gatto3.webp", "gatto4.webp", "gatto5.webp", "gatto6.webp",
+          "gatto7.webp", "gatto8.webp", "halloween1.webp", "halloween2.webp", "halloween3.webp",
+          "halloween4.webp", "icona10.webp", "icona11.webp", "icona2.webp", "icona3.webp",
+          "icona4.webp", "icona5.webp", "icona6.webp", "icona7.webp", "icona8.webp",
+          "icona9.webp", "libri.webp", "mail.webp", "mucca.webp", "natale1.webp",
+          "natale2.webp", "natale3.webp", "natale4.webp", "natale5.webp", "occhio1.webp",
+          "occhio2.webp", "occhio3.webp", "occhio4.webp", "paint1.webp", "paint2.webp",
+          "particelle1.webp", "particelle2.webp", "particelle3.webp", "particelle4.webp", "particelle5.webp",
+          "particelle6.webp", "pesce1.webp", "pesce2.webp", "pesce3.webp", "pianeta10.webp",
+          "pianeta11.webp", "pianeta13.webp", "pianeta14.webp", "pianeta1.webp", "pianeta2.webp",
+          "pianeta3.webp", "pianeta4.webp", "pianeta5.webp", "pianeta6.webp", "pianeta7.webp",
+          "pianeta8.webp", "pianeta9.webp", "pineta12.webp", "scheletro1.webp", "scheletro2.webp",
+          "scheletro3.webp", "scheletro4.webp", "scheletro5.webp", "scheletro6.webp", "scheletro7.webp",
+          "scheletro8.webp", "schermo1.webp", "schermo2.webp", "schermo3.webp", "scienza10.webp",
+          "scienza11.webp", "scienza1.webp", "scienza2.webp", "scienza3.webp", "scienza4.webp",
+          "scienza5.webp", "scienza6.webp", "scienza7.webp", "scienza8.webp", "scienza9.webp",
+          "stelle1.webp", "stelle2.webp", "stelle3.webp", "stelle4.webp", "stelle5.webp",
+          "undertale.gif", "vcr.webp", "vhs.webp", "welcome1.webp", "welcome2.webp",
+          "welcome3.webp", "welcome4.webp", "welcome5.webp", "welcome6.webp", "../altro/oneko.gif"
+        ]
+      },
+      immagini: {
+        basePath: "immagini/",
+        files: [
+          "404.webp", "alien_attack.webp", "alieno.webp", "archivio.webp", "badge.webp",
+          "boy.webp", "coke.webp", "curriculum.webp",
+          "funcshot.webp", "galassia1.gif", "galassia-centrale.gif", "gb.webp", "giochi.webp",
+          "gmp1.webp", "immagine.webp", "it.webp", "logo32.webp",
+          "minecraft-icon.webp", "muffin.webp", "Nintendo.webp", "pianeta.webp", "privacy.webp",
+          "privato.webp", "pubblico.webp", "snake.webp", "sfondi/0064_small.gif", "sfondi/aniwhtspin.gif", "sfondi/aquagalaxy_small.gif",
+          "sfondi/bats.gif", "sfondi/flowerz.png", "sfondi/stars1.gif", "sfondi/stars2.webp",
+          "sfondi/stars3.gif", "sfondi/stelle1.webp", "sfondi/stelle2.webp", "sfondi/stelle3.webp",
+          "sfondi/xmas.png"
+        ]
+      },
+      bottoni: {
+        basePath: "bottoni/",
+        files: [
+          "antinazi.gif", "archive.png", "best-viewed-on-desktop.gif", "bi-flags.png",
+          "built_with_microsoft_notepad.gif", "button2-88x31.gif", "button2-88x31.png",
+          "button-88x31.gif", "button-88x31.png", "cowsyspace.gif", "dark-mode.png",
+          "do-piracy-now.gif", "glitchwolf4.gif", "google-is-evil.gif", "hate-win11-bl.gif",
+          "html5.png", "i-love-ascii-art.gif", "internet-archive.png", "internet-explorer.gif",
+          "kawaii.png", "linux_powered.gif", "mcspace.gif", "msdos-page.gif",
+          "No-Cookie.gif", "no-cookies.png", "no-omofobia.png", "numeratore.gif",
+          "nyan-cat.gif", "Rick-Roll.gif", "saynotoweb3.gif", "spamtonshop.gif",
+          "star.gif", "stars.gif", "thefallenangel.png", "Warning.png",
+          "webmasterUTlove.gif", "wikipedia.gif", "www.png"
+        ]
+      },
+      blinkie: {
+        basePath: "animazioni/blinkie/",
+        files: [
+          "blinkie1.webp", "blinkie2.webp", "blinkie3.webp", "blinkie4.webp", "blinkie5.webp",
+          "blinkie6.webp", "blinkie8.webp", "blinkie9.webp", "blinkie10.webp", "blinkie11.webp",
+          "blinkie12.webp", "blinkie13.webp", "blinkie14.webp", "blinkie15.webp"
+        ]
+      }
+    };
+
+    const statusBar = document.getElementById("status");
+    let statusTimer;
+
+    function createMediaElement(relativePath, fileName) {
+      const img = document.createElement("img");
+      img.src = relativePath;
+      img.alt = fileName;
+      img.title = `${relativePath} (clicca per copiare URL)`;
+      img.loading = "lazy";
+
+      img.addEventListener("click", () => {
+        const fullUrl = new URL(relativePath, window.location.href).href;
+        navigator.clipboard.writeText(fullUrl).then(() => {
+          statusBar.textContent = `>> Copiato negli appunti: ${fullUrl}`;
+          clearTimeout(statusTimer);
+          statusTimer = setTimeout(() => {
+            statusBar.innerHTML = "&nbsp;";
+          }, 3000);
+        });
+      });
+
+      return img;
+    }
+
+    function renderCategory(category) {
+      const container = document.getElementById(`list-${category}`);
+      const { basePath, files } = mediaData[category];
+
+      files.forEach(file => {
+        // Gestisce eventuali percorsi relativi risalenti (es. ../altro/oneko.gif)
+        const relativePath = file.startsWith("../") ? file.replace("../", "") : `${basePath}${file}`;
+        container.appendChild(createMediaElement(relativePath, file));
+      });
+    }
+
+    Object.keys(mediaData).forEach(renderCategory);
+
+    // Aggiornamento contatori
+    document.getElementById("count-animazioni").textContent = mediaData.animazioni.files.length;
+    document.getElementById("count-immagini").textContent = mediaData.immagini.files.length;
+    document.getElementById("count-bottoni").textContent = mediaData.bottoni.files.length + mediaData.blinkie.files.length;
+    document.getElementById("subcount-bottoni").textContent = mediaData.bottoni.files.length;
+    document.getElementById("subcount-blinkie").textContent = mediaData.blinkie.files.length;
+
+    const buttons = document.querySelectorAll(".tab-btn");
+    const contents = document.querySelectorAll(".tab-content");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.target;
+        buttons.forEach(b => b.classList.remove("active"));
+        contents.forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

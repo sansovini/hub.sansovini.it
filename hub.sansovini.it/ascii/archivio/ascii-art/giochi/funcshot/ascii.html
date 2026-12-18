@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FuncShot · ASCII</title>
+    <link rel="icon" type="image/png" href="https://hub.sansovini.it/images/funcshot.png">
+    <link rel="shortcut icon" href="https://hub.sansovini.it/images/funcshot.png">
+
+    <!-- mathjs e html2canvas (servono alla logica) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        /* ============================================================
+           STILE TERMINALE ASCII – SFONDO NERO, TESTO VERDE #00FF00
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            color: #00FF00;
+            font-family: 'Courier New', 'Terminal', monospace;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Contenitore principale – nessun bordo CSS, solo ASCII */
+        #app-layout {
+            display: flex;
+            flex-direction: column;
+            height: 96vh;
+            max-width: 1000px;
+            width: 100%;
+            padding: 6px 8px 6px 8px;
+            background: #000000;
+            position: relative;
+        }
+
+        /* ============================================================
+           HEADER – interamente ASCII (disegnato con <pre>)
+           ============================================================ */
+        .app-header {
+            margin-bottom: 6px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .app-header pre {
+            margin: 0;
+            padding: 4px 6px;
+            color: #00FF00;
+            background: #000000;
+            border: none;
+            white-space: pre;
+            font-size: 0.9rem;
+            line-height: 1.3;
+        }
+
+        /* ============================================================
+           CANVAS CONTAINER – incorniciato con caratteri ASCII
+           ============================================================ */
+        .canvas-container {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4px 6px;
+            margin-bottom: 6px;
+            background: #000000;
+            position: relative;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* La cornice ASCII è disegnata con un <pre> prima e dopo? 
+           Invece usiamo un bordo disegnato con caratteri attorno al canvas */
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Il canvas vero e proprio */
+        #gameCanvas {
+            width: 100%;
+            height: 100%;
+            max-width: 800px;
+            max-height: 550px;
+            object-fit: contain;
+            background: #0a0a0a;
+            border: 1px solid #00FF00; /* bordo minimo, ma lo sostituiamo con ASCII? 
+                                          Lasciamo il bordo del canvas così com'è, ma aggiungiamo 
+                                          una cornice ASCII intorno tramite pseudo-elementi? 
+                                          Per semplicità, mettiamo un pre prima e dopo? 
+                                          Meglio: usiamo un contenitore con padding e un pre fisso 
+                                          che disegna la cornice, e all'interno mettiamo il canvas.
+                                          Facciamo così: creiamo un pre che disegna il bordo e 
+                                          al centro mettiamo il canvas. */
+        }
+
+        .ascii-frame {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .ascii-frame pre {
+            margin: 0;
+            padding: 0;
+            color: #00FF00;
+            background: #000000;
+            font-size: 0.7rem;
+            line-height: 1.1;
+            white-space: pre;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Contenitore canvas all'interno della cornice */
+        .canvas-inner {
+            width: 100%;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2px 0;
+        }
+
+        /* ============================================================
+           FOOTER / TERMINALE – interamente ASCII
+           ============================================================ */
+        #terminal-interface {
+            padding: 4px 6px;
+            background: #000000;
+            font-family: 'Courier New', monospace;
+        }
+
+        #terminal-interface pre {
+            margin: 0;
+            padding: 4px 6px;
+            color: #00FF00;
+            background: #000000;
+            border: none;
+            white-space: pre;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        /* L'input e i pulsanti sono contenuti in un pre, ma dobbiamo mantenere 
+           gli elementi interattivi. Quindi useremo un pre per la cornice e 
+           all'interno metteremo gli elementi HTML (input, button) con stile 
+           minimale per sembrare ASCII. */
+
+        .terminal-line {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            font-family: 'Courier New', monospace;
+            color: #00FF00;
+            padding: 2px 0;
+        }
+
+        .terminal-line .prompt {
+            font-weight: 700;
+            padding-right: 6px;
+            border-right: 2px solid #00FF00;
+            margin-right: 6px;
+        }
+
+        #functionInput {
+            flex: 1;
+            min-width: 120px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            padding: 4px 8px;
+            border: 2px solid #00FF00;
+            background: #0a0a0a;
+            color: #00FF00;
+            outline: none;
+            caret-color: #00FF00;
+            background: #000000;
+        }
+
+        #functionInput:focus {
+            border-color: #00FF00;
+            background: #111111;
+        }
+
+        #functionInput::placeholder {
+            color: #006600;
+            opacity: 0.5;
+        }
+
+        .controls {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border: 2px solid #00FF00;
+            background: #000000;
+            color: #00FF00;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.15s ease;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: #00FF00;
+            color: #000000;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* ============================================================
+           HELP OVERLAY – TABELLA ASCII PURA
+           ============================================================ */
+        #helpOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.92);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        #helpOverlay.hidden {
+            display: none;
+        }
+
+        .overlay-content {
+            background: #000000;
+            width: 94%;
+            max-width: 820px;
+            max-height: 86vh;
+            border: 3px solid #00FF00;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 8px;
+        }
+
+        .overlay-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 10px;
+            border-bottom: 2px solid #00FF00;
+            margin-bottom: 8px;
+        }
+
+        .overlay-header h2 {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 1.0rem;
+            color: #00FF00;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        #closeOverlay {
+            background: #000000;
+            border: 2px solid #00FF00;
+            color: #00FF00;
+            font-size: 1.0rem;
+            padding: 0 12px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+        }
+
+        #closeOverlay:hover {
+            background: #00FF00;
+            color: #000000;
+        }
+
+        /* Griglia ASCII: usiamo pre per ogni cella */
+        .grid-help {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 4px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        @media (max-width: 700px) {
+            .grid-help {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .help-card {
+            border: 2px solid #00FF00;
+            padding: 6px 10px;
+            background: #000000;
+        }
+
+        .help-card h3 {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #00FF00;
+            border-bottom: 2px solid #00FF00;
+            padding-bottom: 2px;
+            margin: 0 0 8px 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .example-item {
+            margin-bottom: 12px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .example-item code {
+            font-family: 'Courier New', monospace;
+            color: #00FF00;
+            padding: 0 6px;
+            border: 1px solid #00FF00;
+            display: inline-block;
+            font-size: 0.75rem;
+            background: #0a0a0a;
+        }
+
+        .example-item .desc {
+            display: block;
+            margin: 2px 0 4px 0;
+            font-size: 0.65rem;
+            color: #00CC00;
+            opacity: 0.7;
+        }
+
+        /* Mini-grafico ASCII – preformattato */
+        .mini-graph {
+            display: block;
+            width: 100%;
+            font-family: 'Courier New', monospace;
+            font-size: 0.6rem;
+            line-height: 1.2;
+            color: #00FF00;
+            background: #0a0a0a;
+            border: 1px solid #006600;
+            padding: 2px 4px;
+            white-space: pre;
+            overflow: hidden;
+            margin-top: 2px;
+            letter-spacing: 0;
+        }
+
+        /* ============================================================
+           NOTIFICA – box ASCII
+           ============================================================ */
+        #gameNotificationOverlay {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        #gameNotificationOverlay.hidden {
+            display: none;
+        }
+
+        #gameNotificationOverlay > div {
+            background: #000000;
+            border: 2px solid #00FF00;
+            padding: 12px 16px;
+            max-width: 320px;
+            color: #00FF00;
+            font-family: 'Courier New', monospace;
+            pointer-events: auto;
+        }
+
+        #notificationTitle {
+            margin: 0 0 4px 0;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #00FF00;
+            border-bottom: 1px solid #00FF00;
+            padding-bottom: 2px;
+        }
+
+        #notificationMessage {
+            margin: 4px 0 10px 0;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            color: #00FF00;
+            white-space: pre-wrap;
+        }
+
+        #closeNotificationButton {
+            background: #000000;
+            border: 2px solid #00FF00;
+            color: #00FF00;
+            padding: 2px 14px;
+            font-size: 0.7rem;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+        }
+
+        #closeNotificationButton:hover {
+            background: #00FF00;
+            color: #000000;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================
+     APP LAYOUT
+     ============================================================ -->
+<div id="app-layout">
+
+    <!-- HEADER ASCII -->
+    <header class="app-header">
+        <pre>
++------------------------------------------------------------------+
+|                    F U N C S H O T   ·   A S C I I               |
+|                    [ Giochi Matematici ]                         |
++------------------------------------------------------------------+
+        </pre>
+    </header>
+
+    <!-- CANVAS CONTAINER con cornice ASCII -->
+    <main class="canvas-container">
+        <div class="ascii-frame">
+            <pre>
++------------------------------------------------------------------+
+|           <!--                                                       |
+            </pre>
+            <div class="canvas-inner">
+                <canvas id="gameCanvas" width="800" height="600"></canvas>
+            </div>
+            <pre>
+|                  -->                                                 |
++------------------------------------------------------------------+
+            </pre>
+        </div>
+    </main>
+
+    <!-- FOOTER / TERMINALE ASCII -->
+    <footer id="terminal-interface">
+        <div class="terminal-line">
+            <span class="prompt">f(x)=</span>
+            <input type="text" id="functionInput" placeholder="sin(x)*2" autocomplete="off" autofocus />
+            <div class="controls">
+                <button id="fireButton">[Esegui]</button>
+                <button id="solveButton">[Risolvi]</button>
+                <button id="helpButton">[?]</button>
+                <button id="btn-cattura">[Condividi]</button>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- ============================================================
+     HELP OVERLAY – TABELLA ASCII CON GRAFICI
+     ============================================================ -->
+<div id="helpOverlay" class="hidden">
+    <div class="overlay-content">
+        <div class="overlay-header">
+            <h2>═ Tabulario delle funzioni ═</h2>
+            <button id="closeOverlay">[X]</button>
+        </div>
+        <div class="grid-help">
+
+            <!-- POLINOMI -->
+            <div class="help-card">
+                <h3>Polinomi &amp; radici</h3>
+                <div class="example-item">
+                    <code>0.05*x^2 + 0.1*x</code>
+                    <span class="desc">parabola convessa</span>
+                    <pre class="mini-graph">
+     \   |   /
+      \  |  /
+       \ | /
+        \|/
+---------+---------</pre>
+                </div>
+                <div class="example-item">
+                    <code>sqrt(x)</code>
+                    <span class="desc">radice quadrata</span>
+                    <pre class="mini-graph">
+        |    _
+        |   / 
+        |  /  
+        | /   
+        |/    
+---------+---------</pre>
+                </div>
+            </div>
+
+            <!-- TRIGONOMETRIA -->
+            <div class="help-card">
+                <h3>Trigonometria</h3>
+                <div class="example-item">
+                    <code>sin(x)*2</code>
+                    <span class="desc">onda sinusoidale</span>
+                    <pre class="mini-graph">
+      _   _   _
+     / \ / \ / \
+    /   V   V   \
+---+---+---+---+---
+    \         /
+     \_     _/
+       \_ _/</pre>
+                </div>
+                <div class="example-item">
+                    <code>tan(x)</code>
+                    <span class="desc">tangente</span>
+                    <pre class="mini-graph">
+    /|   /|
+   / |  / |
+  /  | /  |
+ /   |/   |
+-----+-----+-----
+     |\   |
+     | \  |
+     |  \ |
+     |   \|</pre>
+                </div>
+            </div>
+
+            <!-- ESPONENZIALI -->
+            <div class="help-card">
+                <h3>Esponenziali</h3>
+                <div class="example-item">
+                    <code>exp(x)</code>
+                    <span class="desc">crescita rapida</span>
+                    <pre class="mini-graph">
+       _|  
+      / |  
+     /  |  
+    /   |  
+   /    |  
+--+-----+-----</pre>
+                </div>
+                <div class="example-item">
+                    <code>abs(x)</code>
+                    <span class="desc">valore assoluto</span>
+                    <pre class="mini-graph">
+    \   |   /
+     \  |  /
+      \ | /
+       \|/
+--------+--------
+        |</pre>
+                </div>
+            </div>
+
+            <!-- AVANZATE -->
+            <div class="help-card">
+                <h3>Avanzate</h3>
+                <div class="example-item">
+                    <code>x&lt;0 ? -2 : 2</code>
+                    <span class="desc">gradino</span>
+                    <pre class="mini-graph">
+    ____|____
+   |   |   |
+   |   |   |
+   |   |   |
+---+---+---+---
+   |   |
+   |___|___</pre>
+                </div>
+                <div class="example-item">
+                    <code>sin(x)/x</code>
+                    <span class="desc">onda smorzata</span>
+                    <pre class="mini-graph">
+      _   _   
+     / \ / \  
+    /   V   \ 
+---+---+---+--
+   /         \
+  /           \
+ /             \</pre>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     NOTIFICA – box ASCII
+     ============================================================ -->
+<div id="gameNotificationOverlay" class="hidden">
+    <div>
+        <h2 id="notificationTitle">[ NOTIFICA ]</h2>
+        <p id="notificationMessage"></p>
+        <button id="closeNotificationButton">[ OK ]</button>
+    </div>
+</div>
+
+<!-- ============================================================
+     SCRIPTS – logica intatta, solo estetica ASCII
+     ============================================================ -->
+<script src="js/mathEngine.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/gameMap.js"></script>
+<script src="js/solver.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+    // ============================================================
+    // TOGGLE HELP OVERLAY – funzionante
+    // ============================================================
+    const helpBtn = document.getElementById('helpButton');
+    const overlay = document.getElementById('helpOverlay');
+    const closeBtn = document.getElementById('closeOverlay');
+
+    function toggleOverlay() {
+        overlay.classList.toggle('hidden');
+    }
+
+    helpBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        toggleOverlay();
+    });
+
+    closeBtn.addEventListener('click', function() {
+        overlay.classList.add('hidden');
+    });
+
+    // Chiudi overlay cliccando fuori
+    overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+            overlay.classList.add('hidden');
+        }
+    });
+
+    // Chiudi con ESC
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !overlay.classList.contains('hidden')) {
+            overlay.classList.add('hidden');
+        }
+    });
+
+    // ============================================================
+    // SCREENSHOT (come da originale)
+    // ============================================================
+    document.getElementById('btn-cattura').addEventListener('click', function() {
+        const target = document.getElementById('app-layout');
+        html2canvas(target, { useCORS: true }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = 'funcshot_ascii.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+    });
+
+    // ============================================================
+    // NOTIFICA – rimane funzionante (showNotification è in main.js)
+    // ============================================================
+    // Il pulsante di chiusura notifica funziona già con l'event listener
+    // definito in main.js (closeNotificationButton)
+</script>
+
+</body>
+</html>

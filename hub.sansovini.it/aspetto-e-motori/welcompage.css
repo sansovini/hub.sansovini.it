@@ -1,0 +1,243 @@
+:root{
+  --giallo:#f7b81c; --azzurro:#18aaf0; --blu-scuro:#1d5b8c; --petrolio:#4f8580; --crema:#f4efe3; --marrone:#6b3a1f;
+  --testo:var(--crema); --muto:#98a9b8; --linea:#3f86b8;
+  --link:#5cc6fa; --visitato:#8fc9c0; --ambra:var(--giallo);
+  --blinkie:38px;
+  --gx-angolo:38%; --gx-centro:90%; --nodo:15%;
+  --raggio:42cqw;
+  --k:.655;
+  --giro:200s;
+  --t-font:clamp(5px,2.1vw,18px);
+}
+
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#000 url("https://hub.sansovini.it/media/immagini/sfondi/stelle2.webp") center/cover fixed;color:var(--testo);
+  font:14px/1.5 Verdana,Geneva,sans-serif}
+
+
+a{color:var(--link);text-decoration:underline}
+a:visited{color:var(--visitato)}
+a:hover,a:focus-visible{background:var(--ambra);color:#000;outline:none}
+hr{border:0;border-top:1px dashed var(--linea);max-width:1280px;margin:0 auto}
+
+
+.marq{overflow:hidden;padding:8px 0}
+.pista{display:flex;width:max-content}
+.pista.vai{animation:scorri var(--durata,40s) linear infinite}
+.gruppo{display:flex;align-items:center;gap:8px;padding-right:8px;flex-shrink:0}
+.gruppo img{height:var(--blinkie);width:auto;display:block;image-rendering:pixelated}
+@keyframes scorri{to{transform:translateX(calc(-1 * var(--giro-blinkie)))}}
+
+
+.testa{text-align:center;padding:14px 8px 8px}
+.testa h1{margin:0}
+.testa h1.ascii-attesa{min-height:calc(var(--t-font) * 23)}
+.testa h1 a{text-decoration:none}
+.testa h1 a:hover,.testa h1 a:focus-visible{background:none;color:inherit}
+
+
+.titolo-testo{display:block;color:var(--ambra);font:2rem "Courier New",monospace}
+.titolo-ascii{display:none;text-align:left;white-space:pre;letter-spacing:0;
+  font:var(--t-font)/1.1 "Courier New",monospace;color:var(--ambra)}
+.ascii-pronto .titolo-ascii{display:inline-block}
+.ascii-pronto .titolo-testo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.testa h1 a:hover .titolo-ascii,.testa h1 a:focus-visible .titolo-ascii{color:var(--azzurro)}
+.testa img{max-width:min(480px,90%);height:auto}
+.nuovo{color:var(--ambra);margin:6px 0 0;font-size:14px}
+
+
+.pagina{display:grid;grid-template-columns:260px minmax(0,1fr) 330px;gap:18px;max-width:1600px;margin:0 auto;padding:14px 16px 24px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px}
+aside.col:last-child{gap:26px}
+.centro{position:relative;z-index:10}
+
+
+
+.win{background:#000 url("https://hub.sansovini.it/media/immagini/sfondi/stars1.gif") repeat;
+  border:1px solid var(--linea);padding:10px 12px;font-size:14px}
+.win h2{margin:-10px -12px 10px;padding:2px 8px;font:bold 14px "Courier New",monospace;
+  background:var(--blu-scuro);color:var(--crema);border:0}
+.win h2:before{content:"  ";color:var(--giallo)}
+/* inclinazioni diverse */
+nav.win{transform:rotate(.4deg)}
+aside.col:first-child section.win{transform:rotate(-.6deg)}
+aside.col:last-child section.win:first-child{transform:rotate(-.3deg)}
+aside.col:last-child section.win:last-child{transform:rotate(.5deg)}
+
+.menu{list-style:none;margin:0;padding:0;font:14px "Courier New",monospace}
+.menu li{line-height:1.9}
+.menu li:before{content:" ";color:var(--ambra)}
+.vuoto{color:var(--muto);font-size:13px;min-height:190px}
+.ring{text-align:center;border:1px dashed var(--linea);padding:8px;margin:0 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-height:430px;overflow-y:auto;scrollbar-color:var(--muto) transparent;scrollbar-width:thin}
+.btns img{display:block;border:0}
+
+
+.galassia{position:relative;width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/11;container-type:inline-size}
+.gx{position:absolute;height:auto;z-index:1;pointer-events:none}
+.gx-as,.gx-ad,.gx-bs,.gx-bd{width:var(--gx-angolo)}
+.gx-as{top:0;left:0}   .gx-ad{top:0;right:0}
+.gx-bs{bottom:0;left:0} .gx-bd{bottom:0;right:0}
+.gx-c{width:var(--gx-centro);left:50%;top:50%;transform:translate(-50%,-50%)}
+
+/* suroky1.png */
+.gx-ad{top:auto;bottom:0;right:-14.7%;width:auto;height:89%;z-index:20}
+
+
+.orbita{position:absolute;inset:0;z-index:30;pointer-events:none;transform:scaleY(var(--k))}
+.nodo{
+  --ang:calc(var(--i) * 360deg / 7);
+  position:absolute;left:50%;top:50%;width:clamp(56px,var(--nodo),150px);
+  display:block;line-height:0;pointer-events:auto;
+  transform:translate(-50%,-50%) rotate(var(--ang)) translateX(var(--raggio)) rotate(calc(-1 * var(--ang))) scaleY(calc(1 / var(--k)));
+  animation:orbita var(--giro) linear infinite;
+  animation-delay:calc(var(--i) * var(--giro) / -7);
+}
+@keyframes orbita{
+  from{transform:translate(-50%,-50%) rotate(0deg)   translateX(var(--raggio)) rotate(0deg)    scaleY(calc(1 / var(--k)))}
+  to  {transform:translate(-50%,-50%) rotate(360deg) translateX(var(--raggio)) rotate(-360deg) scaleY(calc(1 / var(--k)))}
+}
+
+.nodo img{width:100%;height:auto;display:block;transition:scale .3s ease;
+  animation:fluttua calc(6s + var(--i) * .8s) ease-in-out infinite alternate;animation-delay:calc(var(--i) * -1.7s)}
+@keyframes fluttua{from{transform:translateY(-5px) rotate(-2deg)}to{transform:translateY(5px) rotate(2deg)}}
+.nodo:hover,.nodo:focus-visible{z-index:5;background:none;animation-play-state:paused}
+.nodo:hover img,.nodo:focus-visible img{scale:1.45}
+
+.n1{--i:0}.n2{--i:1}.n3{--i:2}.n4{--i:3}.n5{--i:4}.n6{--i:5}.n7{--i:6}
+
+
+
+.avviso{width:min(560px,calc(100% - 32px));margin:20px auto 40px;text-align:center}
+.avviso pre{display:inline-block;text-align:left;margin:6px 0 14px;color:var(--link);font:inherit;line-height:1.25}
+
+
+.contatti{text-align:center;margin:0;padding:8px 12px 0;font:bold 16px/2 "Courier New",monospace}
+.contatti a,.contatti a:visited{color:var(--ambra);text-underline-offset:4px;
+  text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 0 6px #000,0 0 10px #000}
+.contatti a:hover,.contatti a:focus-visible{color:#000;text-shadow:none}
+
+.fondo{text-align:center;color:var(--muto);padding:12px;margin:0;font-size:13px}
+.cifre{display:inline-block;background:#000;border:2px inset var(--linea);padding:0 6px;letter-spacing:2px;color:var(--ambra);font-family:"Courier New",monospace}
+
+
+@media (max-width:1200px){
+  .pagina{grid-template-columns:230px minmax(0,1fr) 270px}
+}
+@media (max-width:900px){
+  .pagina{grid-template-columns:1fr}
+  .centro{order:-1}
+  .gx-ad{right:0;height:60%}
+}
+@media (max-width:640px){
+  :root{--gx-angolo:44%;--gx-centro:78%;--nodo:20%;--k:1.05;--blinkie:32px}
+  .galassia{aspect-ratio:1/1.1}
+  .gx-ad{height:52%}
+}
+@media (prefers-reduced-motion:reduce){.pista.vai,.nodo,.nodo img{animation:none}}
+
+
+
+
+.scena-attesa{
+  position: relative;
+  width: min(860px, calc(100% - 24px));
+  margin: 14px auto 48px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.win.avviso{
+  width: min(520px, 100%);
+  margin: 0;
+  border-radius: 0;
+  border: 3px double var(--linea);
+  box-shadow: none;
+  padding: 0 0 18px;
+  position: relative;
+  z-index: 10;
+  transform: none;
+}
+.win.avviso h2{
+  border-bottom: 2px solid var(--linea);
+  padding: 8px 12px;
+  margin: 0 0 16px;
+  font-size: 13px;
+}
+.win.avviso p{
+  padding: 0 18px;
+}
+.torna-indietro{
+  margin-bottom: 0;
+}
+.suroky-attesa{
+  position: relative;
+  z-index: 20;
+  height: 360px;
+  width: auto;
+  margin-left: -42px;
+  margin-bottom: -14px;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+@media (max-width: 760px){
+  .scena-attesa{
+    flex-direction: column;
+    align-items: center;
+  }
+  .suroky-attesa{
+    height: 250px;
+    margin-left: 0;
+    margin-top: -12px;
+    margin-bottom: 0;
+  }
+}
+
+
+/* correzioni per una buona visualizzazione da mobile */
+@media (max-width:900px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{overflow-x:clip}
+  footer img{max-width:100%;height:auto}
+  .menu{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+  .menu li{line-height:2.4}
+}
+@media (max-width:640px){
+  :root{--raggio:38cqw}
+  /* Suroky al centro, i nodi gli orbitano attorno senza coprirlo */
+  .gx-ad{left:50%;right:auto;top:50%;bottom:auto;height:44%;transform:translate(-50%,-50%)}
+}
+
+/* pagina vhs.html (film): vale solo con <body class="vhs">  */
+.vhs .centro{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+.vhs .win{background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.8)),#000 url("https://hub.sansovini.it/media/immagini/sfondi/stars1.gif") repeat}
+.vhs .film{overflow-wrap:anywhere;scroll-margin-top:10px;padding-bottom:14px}
+.vhs .film h2{font-size:16px;padding:4px 10px}
+.vhs .film p{max-width:75ch;font-size:15px;line-height:1.65;margin:0}
+.vhs .film .data,.vhs .film .voto{display:inline-block;vertical-align:middle;margin:0 10px 10px 0}
+.vhs .film .data{color:#b9c8d6;font-size:13px}
+.vhs .film .voto{color:var(--ambra);font:bold 15px "Courier New",monospace}
+.vhs .film:target{border-color:var(--ambra);box-shadow:0 0 0 2px var(--ambra)}
+.vhs .lista{max-height:430px;overflow-y:auto}
+.vhs .lista li{line-height:1.4;margin-bottom:6px}
+
+
+.testa [data-lingua]{
+  background:#000 url("https://hub.sansovini.it/media/immagini/sfondi/stars1.gif") repeat;
+  border:1px solid var(--linea);border-radius:0;color:var(--link);
+  font:bold 14px "Courier New",monospace;padding:3px 12px;margin:0;cursor:pointer}
+.testa [data-lingua] + [data-lingua]{margin-left:-4px;border-left:0}
+html[lang="it"] .testa [data-lingua="it"],
+html[lang="en"] .testa [data-lingua="en"]{background:var(--blu-scuro);color:var(--crema)}
+.testa [data-lingua]:hover,.testa [data-lingua]:focus-visible{background:var(--ambra);color:#000;outline:none}
+
+
+/* footer di index.html */
+.piede{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 12px 0;text-align:center}
+.owp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;font-size:14px}
+.owp img{display:block;width:88px;height:31px;image-rendering:pixelated}
+.piede .natale{width:100%}
+.piede .natale img{display:block;max-width:100%;height:auto;margin:0 auto}
