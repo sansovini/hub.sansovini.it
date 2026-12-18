@@ -1,0 +1,100 @@
+/* Layout dedicato alla pagina Mondi (body.mondi) - non modifica welcompage.css */
+
+.mondi .pagina {
+  display: block;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 20px 40px;
+}
+
+.mondi .centro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* L'intera card è un link <a> stilizzato come finestra .win */
+.mondi a.win.mondo {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--crema);
+  padding: 0;
+  border: 1px solid var(--linea);
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.78)),
+    #000 url("https://hub.sansovini.it/media/immagini/sfondi/stars1.gif") repeat;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.mondi a.win.mondo:visited {
+  color: var(--crema);
+}
+
+/* Sovrascrive l'hover globale (background giallo) di welcompage.css */
+.mondi a.win.mondo:hover,
+.mondi a.win.mondo:focus-visible {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)),
+    #000 url("https://hub.sansovini.it/media/immagini/sfondi/stars1.gif") repeat;
+  color: var(--crema);
+  border-color: var(--ambra);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.mondi .mondo-titolo {
+  margin: 0;
+  padding: 8px 12px;
+  font: bold 15px "Courier New", monospace;
+  background: var(--blu-scuro);
+  color: var(--crema);
+  border-bottom: 1px solid var(--linea);
+}
+
+.mondi a.win.mondo:hover .mondo-titolo,
+.mondi a.win.mondo:focus-visible .mondo-titolo {
+  background: var(--ambra);
+  color: #000;
+}
+
+.mondi .mondo-corpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 14px 12px;
+}
+
+.mondi .mondo-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--crema);
+}
+
+.mondi .mondo-piede {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(63, 134, 184, 0.45);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 12px "Courier New", monospace;
+  color: var(--link);
+}
+
+.mondi a.win.mondo:hover .mondo-piede {
+  color: var(--ambra);
+}
+
+@media (max-width: 640px) {
+  .mondi .pagina {
+    padding: 14px 14px 28px;
+  }
+
+  .mondi .centro {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
