@@ -19,7 +19,7 @@
     { testo: "MUSEUM", url: BASE + "/media/" },
     { testo: "VHS",    url: BASE + "/mondi/vhs" },
     { testo: "ARMORY", url: BASE + "/mondi/medico-della-peste" },
-    { testo: "BLOG",   url: BASE + "/mondi/blog" }
+    { testo: "BLOG",   url: BASE + "/mondi" }
   ];
   // -------------------------------------------------------------------
 

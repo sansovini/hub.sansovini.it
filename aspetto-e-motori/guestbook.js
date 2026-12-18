@@ -5,7 +5,8 @@
 
     const target = Array.from(document.querySelectorAll(".win")).find((win) => {
         const h2 = win.querySelector("h2");
-        return h2 && h2.textContent.trim().toLowerCase() === "guestbook";
+        const link = h2?.querySelector('a[href*="/guestbook"]');
+        return link || (h2 && h2.textContent.trim().toLowerCase() === "guestbook");
     })?.querySelector(".vuoto");
 
     if (!target) return;
