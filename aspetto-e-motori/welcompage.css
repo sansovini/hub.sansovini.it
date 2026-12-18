@@ -233,3 +233,11 @@ aside.col:last-child section.win:last-child{transform:rotate(.5deg)}
 html[lang="it"] .testa [data-lingua="it"],
 html[lang="en"] .testa [data-lingua="en"]{background:var(--blu-scuro);color:var(--crema)}
 .testa [data-lingua]:hover,.testa [data-lingua]:focus-visible{background:var(--ambra);color:#000;outline:none}
+
+
+/* footer di index.html */
+.piede{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 12px 0;text-align:center}
+.owp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;font-size:14px}
+.owp img{display:block;width:88px;height:31px;image-rendering:pixelated}
+.piede .natale{width:100%}
+.piede .natale img{display:block;max-width:100%;height:auto;margin:0 auto}
