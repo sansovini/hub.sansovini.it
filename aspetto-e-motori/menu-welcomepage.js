@@ -16,10 +16,10 @@
   // testo: etichetta mostrata | url: destinazione | nuovaScheda: true per aprire in un'altra scheda (facoltativo)
   var VOCI = [
     { testo: "ASCII",  url: BASE + "/ascii/" },
-    { testo: "MUSEUM", url: BASE + "/media/" },
+    { testo: "BLOG",   url: BASE + "/mondi" },
     { testo: "VHS",    url: BASE + "/mondi/vhs" },
     { testo: "ARMORY", url: BASE + "/mondi/medico-della-peste" },
-    { testo: "BLOG",   url: BASE + "/mondi" }
+    { testo: "MUSEUM", url: BASE + "/media/" },
   ];
   // -------------------------------------------------------------------
 
