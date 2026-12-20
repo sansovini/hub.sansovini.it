@@ -1,3 +1,20 @@
+  ____                  _
+ / ___| _   _ _ __ ___ | | ___   _
+ \___ \| | | | '__/ _ \| |/ / | | |
+  ___) | |_| | | | (_) |   <| |_| |
+ |____/ \__,_|_|  \___/|_|\_\\__, |
+                             |___/
+
+
+CONGRATULATIONS, you found my humans.txt file!
+
+To search the Internet's nether regions for somewhat meaningless text
+files, you must be cunning and brave.
+
+Let's be honest, you are a nerd. No worries though, nerd is the new
+cool and Suroky respect that.
+
+
 /* TEAM */
 Creator: Suroky
 Role: Webmaster, archivist, ascii artist, Furry
@@ -24,9 +41,4 @@ License: Original ASCII art and GIFs are released under CC0 (Public Domain). Fee
 https://hub.sansovini.it/ascii/blog/post/mici-e-miceti
 
 
-  ____                  _
- / ___| _   _ _ __ ___ | | ___   _
- \___ \| | | | '__/ _ \| |/ / | | |
-  ___) | |_| | | | (_) |   <| |_| |
- |____/ \__,_|_|  \___/|_|\_\\__, |
-                             |___/
+

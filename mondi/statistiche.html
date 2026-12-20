@@ -21,6 +21,17 @@ html {scroll-behavior:smooth}
 .stat.ore td{padding:0 4px}
 .stat.ore .barra{height:8px}
 .periodo{color:var(--ambra);font:bold 14px "Courier New",monospace}
+.tabs{margin:6px 0 10px}
+.tabs button{font:bold 13px "Courier New",monospace;cursor:pointer;margin-right:6px}
+.tabs button.on{background:var(--giallo);color:#000}
+.grafico svg{width:100%;height:auto;display:block}
+.grafico .ass{stroke:var(--linea);stroke-width:1}
+.grafico .gr{stroke:var(--linea);stroke-width:.5;stroke-dasharray:2 3;opacity:.6}
+.grafico text{fill:var(--crema);font:11px "Courier New",monospace}
+.leg{font:13px "Courier New",monospace;margin:6px 0 0}
+.leg i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin:0 5px 0 12px}
+.leg i:first-child{margin-left:0}
+.grafico[hidden]{display:none}
 </style>
 </head>
 <body class="vhs">
@@ -47,7 +58,7 @@ html {scroll-behavior:smooth}
     </a>
   </h1>
   <p class="nuovo"><span lang="en">The English translations are provided by Google Translate</span><span lang="it">statistiche dei visitatori</span></p>
-  <p class="periodo"><span lang="en">period</span><span lang="it">periodo</span>: 06/12/2026 - 18/12/2026</p>
+  <p class="periodo"><span lang="en">period</span><span lang="it">periodo</span>: 06/12/2026 - 19/12/2026</p>
   <p><button type="button" data-lingua="it">ITA</button> <button type="button" data-lingua="en">ENG</button></p>
 </header>
 
@@ -62,6 +73,7 @@ html {scroll-behavior:smooth}
         <li><a href="#paesi"><span lang="en">country of origin</span><span lang="it">paese di origine</span></a></li>
         <li><a href="#sistemi"><span lang="en">operating system</span><span lang="it">sistema operativo</span></a></li>
         <li><a href="#fasce"><span lang="en">time slots</span><span lang="it">fasce orarie</span></a></li>
+        <li><a href="#grafici"><span lang="en">charts</span><span lang="it">grafici</span></a></li>
       </ul>
       <p><a href="https://hub.sansovini.it/">&laquo; <span lang="en">back to the hub</span><span lang="it">torna all'hub</span></a></p>
     </nav>
@@ -87,19 +99,21 @@ html {scroll-behavior:smooth}
       <p lang="it">In questa pagina ho riassunto le statistiche riguardanti i visitatori umani di questo sito.<br><br>
       Il metodo secondo cui vengono selezionati i visitatori umani prevede il movimento e click del mouse all'interno della pagina e superamento di Challenge Cloudflare.<br>
       Gli umani sono il 2,3%  dei visitatori complessivi della pagina (attualmente <span class="visitor-id">0000</span>), il resto sono principalmente Applebot, Googlebot e Baidu.</p>
-      <p class="nota" lang="en">The webmaster (that is, me) uses a Linux operating system, and his visits are not counted in these statistics. The 16.8% of Linux you can see below is therefore made of other human visitors, not me.<br>
+      <p class="nota" lang="en">The webmaster (that is, me) uses a Linux operating system, and his visits are not counted in these statistics. The 12.1% of Linux you can see below is therefore made of other human visitors, not me.<br>
+      Visits are counted once per IP address per day: an IP that visits several times on the same day counts as 1.<br>
       Thanks for stopping by!</p>
-      <p class="nota" lang="it">Il webmaster (cioè io) usa un sistema operativo Linux, e le sue visite non sono conteggiate in queste statistiche, quindi il 16,8% di Linux che vedi sotto è fatto da altri umani visitatori, non da me.<br>
+      <p class="nota" lang="it">Il webmaster (cioè io) usa un sistema operativo Linux, e le sue visite non sono conteggiate in queste statistiche, quindi il 12,1% di Linux che vedi sotto è fatto da altri umani visitatori, non da me.<br>
+      Le visite sono contate una volta per indirizzo IP al giorno: un IP che visita più volte nello stesso giorno vale 1.<br>
       Grazie per essere passato da qui!</p>
     </article>
 
 
     <article class="win film" id="paesi"><h2><span lang="en">country of origin</span><span lang="it">paese di origine</span></h2>
       <table class="stat">
-<tr><td class="et"><span lang="en">Italy</span><span lang="it">Italia</span></td><td class="bc"><div class="barra" style="width:100.0%"></div></td><td class="pc"><span lang="en">70.3%</span><span lang="it">70,3%</span></td></tr>
-<tr><td class="et"><span lang="en">United States</span><span lang="it">Stati Uniti</span></td><td class="bc"><div class="barra" style="width:22.5%"></div></td><td class="pc"><span lang="en">15.8%</span><span lang="it">15,8%</span></td></tr>
-<tr><td class="et"><span lang="en">Non-EU countries (US excluded)</span><span lang="it">Paesi extra UE (US esclusi)</span></td><td class="bc"><div class="barra" style="width:12.7%"></div></td><td class="pc"><span lang="en">8.9%</span><span lang="it">8,9%</span></td></tr>
-<tr><td class="et"><span lang="en">EU countries (Italy excluded)</span><span lang="it">Paesi UE (Italia esclusa)</span></td><td class="bc"><div class="barra" style="width:7.1%"></div></td><td class="pc"><span lang="en">5.0%</span><span lang="it">5,0%</span></td></tr>
+<tr><td class="et"><span lang="en">Italy</span><span lang="it">Italia</span></td><td class="bc"><div class="barra" style="width:100.0%"></div></td><td class="pc"><span lang="en">54.6%</span><span lang="it">54,6%</span></td></tr>
+<tr><td class="et"><span lang="en">United States</span><span lang="it">Stati Uniti</span></td><td class="bc"><div class="barra" style="width:40.3%"></div></td><td class="pc"><span lang="en">22.0%</span><span lang="it">22,0%</span></td></tr>
+<tr><td class="et"><span lang="en">EU countries (Italy excluded)</span><span lang="it">Paesi UE (Italia esclusa)</span></td><td class="bc"><div class="barra" style="width:22.1%"></div></td><td class="pc"><span lang="en">12.1%</span><span lang="it">12,1%</span></td></tr>
+<tr><td class="et"><span lang="en">Non-EU countries (US excluded)</span><span lang="it">Paesi extra UE (US esclusi)</span></td><td class="bc"><div class="barra" style="width:20.8%"></div></td><td class="pc"><span lang="en">11.3%</span><span lang="it">11,3%</span></td></tr>
 </table>
       <p lang="en" class="nota"></p>
       <p lang="it" class="nota"></p>
@@ -107,41 +121,47 @@ html {scroll-behavior:smooth}
 
     <article class="win film" id="sistemi"><h2><span lang="en">operating system</span><span lang="it">sistema operativo</span></h2>
       <table class="stat">
-<tr><td class="et">Windows</td><td class="bc"><div class="barra" style="width:57.8%"></div></td><td class="pc"><span lang="en">40.6%</span><span lang="it">40,6%</span></td></tr>
-<tr><td class="et">macOS</td><td class="bc"><div class="barra" style="width:29.6%"></div></td><td class="pc"><span lang="en">20.8%</span><span lang="it">20,8%</span></td></tr>
-<tr><td class="et">Linux</td><td class="bc"><div class="barra" style="width:23.9%"></div></td><td class="pc"><span lang="en">16.8%</span><span lang="it">16,8%</span></td></tr>
-<tr><td class="et">Android</td><td class="bc"><div class="barra" style="width:16.9%"></div></td><td class="pc"><span lang="en">11.9%</span><span lang="it">11,9%</span></td></tr>
-<tr><td class="et">iOS</td><td class="bc"><div class="barra" style="width:12.7%"></div></td><td class="pc"><span lang="en">8.9%</span><span lang="it">8,9%</span></td></tr>
-<tr><td class="et">ChromeOS</td><td class="bc"><div class="barra" style="width:1.4%"></div></td><td class="pc"><span lang="en">1.0%</span><span lang="it">1,0%</span></td></tr>
+<tr><td class="et">Windows</td><td class="bc"><div class="barra" style="width:100.0%"></div></td><td class="pc"><span lang="en">31.2%</span><span lang="it">31,2%</span></td></tr>
+<tr><td class="et">macOS</td><td class="bc"><div class="barra" style="width:84.1%"></div></td><td class="pc"><span lang="en">26.2%</span><span lang="it">26,2%</span></td></tr>
+<tr><td class="et">Android</td><td class="bc"><div class="barra" style="width:56.8%"></div></td><td class="pc"><span lang="en">17.7%</span><span lang="it">17,7%</span></td></tr>
+<tr><td class="et">Linux</td><td class="bc"><div class="barra" style="width:38.6%"></div></td><td class="pc"><span lang="en">12.1%</span><span lang="it">12,1%</span></td></tr>
+<tr><td class="et">iOS</td><td class="bc"><div class="barra" style="width:38.6%"></div></td><td class="pc"><span lang="en">12.1%</span><span lang="it">12,1%</span></td></tr>
+<tr><td class="et">ChromeOS</td><td class="bc"><div class="barra" style="width:2.3%"></div></td><td class="pc"><span lang="en">0.7%</span><span lang="it">0,7%</span></td></tr>
 </table>
-      <p lang="en" class="nota">Desktop 79.2% &middot; Mobile 20.8% (Android 11.9% + iOS 8.9%).</p>
-      <p lang="it" class="nota">Desktop 79,2% &middot; Mobile 20,8% (Android 11,9% + iOS 8,9%).</p>
-      <p class="nota" lang="en">About two visits out of five are from Windows. macOS (20.8%) is ahead of Linux (16.8%). This makes me sad... please, <a href="https://fedoraproject.org/">download linux</a>.</p>
-      <p class="nota" lang="it">Circa due visite su cinque sono da Windows. macOS (20,8%) supera Linux (16,8%). Questo mi rattrista...  per favore, <a href="https://fedoraproject.org/it/">scarica linux</a>.</p>
+      <p lang="en" class="nota">Desktop 70.2% &middot; Mobile 29.8% (Android 17.7% + iOS 12.1%).</p>
+      <p lang="it" class="nota">Desktop 70,2% &middot; Mobile 29,8% (Android 17,7% + iOS 12,1%).</p>
+      <p class="nota" lang="en">About three visits out of ten are from Windows (31.2%). macOS (26.2%) is well ahead of Linux (12.1%). This makes me sad... please, <a href="https://fedoraproject.org/">download linux</a>.</p>
+      <p class="nota" lang="it">Circa tre visite su dieci sono da Windows (31,2%). macOS (26,2%) supera di molto Linux (12,1%). Questo mi rattrista...  per favore, <a href="https://fedoraproject.org/it/">scarica linux</a>.</p>
     </article>
 
     <article class="win film" id="fasce"><h2><span lang="en">time slots</span><span lang="it">fasce orarie</span></h2>
       <p class="nota" style="margin:10px 0 6px"><span lang="en">Based on the time of day they visit the site:</span><span lang="it">In base all'ora in cui visitano il sito:</span></p>
       <table class="stat">
-<tr><td class="et"><span lang="en">Evening (18:00-23:59)</span><span lang="it">Sera (18:00-23:59)</span></td><td class="bc"><div class="barra" style="width:68.4%"></div></td><td class="pc"><span lang="en">37.6%</span><span lang="it">37,6%</span></td></tr>
-<tr><td class="et"><span lang="en">Afternoon (12:00-17:59)</span><span lang="it">Pomeriggio (12:00-17:59)</span></td><td class="bc"><div class="barra" style="width:41.5%"></div></td><td class="pc"><span lang="en">22.8%</span><span lang="it">22,8%</span></td></tr>
-<tr><td class="et"><span lang="en">Night (00:00-05:59)</span><span lang="it">Notte (00:00-05:59)</span></td><td class="bc"><div class="barra" style="width:37.8%"></div></td><td class="pc"><span lang="en">20.8%</span><span lang="it">20,8%</span></td></tr>
-<tr><td class="et"><span lang="en">Morning (06:00-11:59)</span><span lang="it">Mattina (06:00-11:59)</span></td><td class="bc"><div class="barra" style="width:34.2%"></div></td><td class="pc"><span lang="en">18.8%</span><span lang="it">18,8%</span></td></tr>
+<tr><td class="et"><span lang="en">Evening (18:00-23:59)</span><span lang="it">Sera (18:00-23:59)</span></td><td class="bc"><div class="barra" style="width:100.0%"></div></td><td class="pc"><span lang="en">44.3%</span><span lang="it">44,3%</span></td></tr>
+<tr><td class="et"><span lang="en">Afternoon (12:00-17:59)</span><span lang="it">Pomeriggio (12:00-17:59)</span></td><td class="bc"><div class="barra" style="width:56.5%"></div></td><td class="pc"><span lang="en">25.0%</span><span lang="it">25,0%</span></td></tr>
+<tr><td class="et"><span lang="en">Night (00:00-05:59)</span><span lang="it">Notte (00:00-05:59)</span></td><td class="bc"><div class="barra" style="width:35.5%"></div></td><td class="pc"><span lang="en">15.7%</span><span lang="it">15,7%</span></td></tr>
+<tr><td class="et"><span lang="en">Morning (06:00-11:59)</span><span lang="it">Mattina (06:00-11:59)</span></td><td class="bc"><div class="barra" style="width:33.9%"></div></td><td class="pc"><span lang="en">15.0%</span><span lang="it">15,0%</span></td></tr>
 </table>
       <p lang="en" class="nota">Evening is the busiest time slot, followed by the afternoon.</p>
       <p lang="it" class="nota">La sera è la fascia più frequentata, seguita dal pomeriggio.</p>
     </article>
 
-<!--
-    <article class="win film" id="dead-internet"><h2><span lang="en">about the dead internet theory</span><span lang="it">riguardo la dead internet theory</span></h2>
-      <p lang="en">The <em>dead internet theory</em> claims that, roughly since 2016, most of what happens online is no longer human: it would be made of bots, auto-generated content and fake accounts replying to each other, while real people would by now be a minority. It started circulating in 2021, from a long post on a forum called Agora Road's Macintosh Cafe.</p>
-      <p lang="it">La <em>dead internet theory</em> (teoria dell'internet morto) sostiene che, più o meno dal 2016, la maggior parte di ciò che succede online non sia più umano: sarebbe fatto di bot, contenuti generati in automatico e account finti che si rispondono tra loro, mentre le persone vere sarebbero ormai una minoranza. Ha cominciato a circolare nel 2021, da un lungo post su un forum chiamato Agora Road's Macintosh Cafe.</p>
-      <p lang="en">The strong version, that governments or big companies deliberately &ldquo;killed&rdquo; the web to control people, has no evidence and remains a conspiracy theory. The weak version has some basis: reports from some security companies estimate that about half of the world's web traffic is automated, and text and images made with artificial intelligence grow every year.</p>
-      <p lang="it">La versione forte, cioè che governi o grandi aziende abbiano deliberatamente &laquo;ucciso&raquo; il web per controllare le persone, non ha prove e resta una teoria del complotto. La versione debole ha invece qualche fondamento: i rapporti di alcune aziende di sicurezza stimano che circa la metà del traffico web mondiale sia automatizzata, e i testi e le immagini fatti con l'intelligenza artificiale aumentano di anno in anno.</p>
-      <p lang="en" class="nota">What does it have to do with this page? Here humans are only 1.8% of visitors and everything else is Applebot, Googlebot and Baidu: on a small scale, a &ldquo;dead internet&rdquo; kind of number. It must be said, though, that these are declared crawlers, reading pages to index them, not fake users pretending to be people; besides, a little-known site gets many more crawlers than spontaneous visits. The filter that separates humans (mouse movement, clicks, Cloudflare Challenge) is not infallible either: a sophisticated bot can imitate it, so the 1.8% is an estimate. A hand-made site, with a guestbook, 88x31 buttons and pages written by a person, is a small way to remember that behind a page there is (usually) somebody.</p>
-      <p lang="it" class="nota">Che c'entra con questa pagina? Qui gli umani sono solo l'1,8% dei visitatori e tutto il resto sono Applebot, Googlebot e Baidu: in piccolo, un numero da &laquo;internet morto&raquo;. Va detto però che questi sono crawler dichiarati, che leggono le pagine per indicizzarle, e non finti utenti che si spacciano per persone; inoltre un sito poco conosciuto riceve molti più crawler che visite spontanee. Anche il filtro che separa gli umani (movimento del mouse, click, Challenge Cloudflare) non è infallibile: un bot sofisticato può imitarlo, quindi l'1,8% è una stima.</p>
+    <article class="win film" id="grafici"><h2><span lang="en">charts</span><span lang="it">grafici</span></h2>
+      <div class="tabs">
+        <button type="button" data-g="1" class="on"><span lang="en">visitors &amp; guestbook</span><span lang="it">utenti &amp; guestbook</span></button>
+        <button type="button" data-g="2"><span lang="en">origin</span><span lang="it">provenienza</span></button>
+      </div>
+      <div class="grafico" id="g1">
+        <svg viewBox="0 0 640 300" role="img"></svg>
+        <p class="leg"><i style="background:#9fe8ff"></i><span lang="en">visitors per day</span><span lang="it">utenti per giorno</span><i style="background:#ff7ad9"></i><span lang="en">guestbook comments per day</span><span lang="it">commenti nel guestbook per giorno</span></p>
+      </div>
+      <div class="grafico" id="g2" hidden>
+        <svg viewBox="0 0 640 300" role="img"></svg>
+        <p class="leg"><i style="background:#9fe8ff"></i><span lang="en">Italian</span><span lang="it">italiani</span><i style="background:#ffc247"></i><span lang="en">non-Italian</span><span lang="it">non italiani</span></p>
+      </div>
+      <p class="nota" lang="en">Unique visitors per day.</p>
+      <p class="nota" lang="it">Questo è il numero di utenti unici per giorno.</p>
     </article>
--->
 
   </main>
 
@@ -154,6 +174,34 @@ html {scroll-behavior:smooth}
 
 <p class="fondo"><span id="current-date">--/--/----</span> &middot; you are visitor number <span class="visitor-id">0000</span></p>
 
+<script>
+(function(){
+var D=["06/12", "07/12", "08/12", "09/12", "10/12", "11/12", "12/12", "13/12", "14/12", "15/12", "16/12", "17/12", "18/12", "19/12"],T=[4, 2, 1, 2, 5, 12, 4, 2, 1, 2, 2, 32, 26, 46],I=[0, 0, 1, 2, 4, 7, 3, 1, 0, 1, 2, 26, 19, 11],N=[4, 2, 0, 0, 1, 5, 1, 1, 1, 1, 0, 6, 7, 35],G=[0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 2, 4];
+var W=640,H=300,L=36,R=14,Tp=14,B=34,YM=50,NS="http://www.w3.org/2000/svg";
+function X(i){return L+i*(W-L-R)/(D.length-1)}
+function Y(v){return H-B-v*(H-B-Tp)/YM}
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function draw(id,series){
+  var s=document.querySelector('#'+id+' svg');
+  for(var y=0;y<=YM;y+=10){el('line',{x1:L,x2:W-R,y1:Y(y),y2:Y(y),'class':'gr'},s);var t=el('text',{x:L-6,y:Y(y)+4,'text-anchor':'end'},s);t.textContent=y}
+  el('line',{x1:L,x2:L,y1:Tp,y2:H-B,'class':'ass'},s);el('line',{x1:L,x2:W-R,y1:H-B,y2:H-B,'class':'ass'},s);
+  D.forEach(function(d,i){var t=el('text',{x:X(i),y:H-B+14,'text-anchor':'middle'},s);t.textContent=d.slice(0,2);});
+  var m=el('text',{x:W/2,y:H-6,'text-anchor':'middle'},s);m.textContent='12/2026';
+  series.forEach(function(se){
+    el('polyline',{points:se.v.map(function(v,i){return X(i)+','+Y(v)}).join(' '),fill:'none',stroke:se.c,'stroke-width':2},s);
+    se.v.forEach(function(v,i){var c=el('circle',{cx:X(i),cy:Y(v),r:3.5,fill:se.c},s);el('title',{},c).textContent=D[i]+': '+v;});
+  });
+}
+draw('g1',[{v:T,c:'#9fe8ff'},{v:G,c:'#ff7ad9'}]);
+draw('g2',[{v:I,c:'#9fe8ff'},{v:N,c:'#ffc247'}]);
+var bs=document.querySelectorAll('.tabs button');
+bs.forEach(function(b){b.addEventListener('click',function(){
+  bs.forEach(function(x){x.classList.toggle('on',x===b)});
+  document.getElementById('g1').hidden=b.dataset.g!=='1';
+  document.getElementById('g2').hidden=b.dataset.g!=='2';
+})});
+})();
+</script>
 <script src="https://hub.sansovini.it/aspetto-e-motori/titolo-ascii.js" defer></script>
 <script src="https://hub.sansovini.it/aspetto-e-motori/menu-welcomepage.js" defer></script>
 <script src="https://hub.sansovini.it/aspetto-e-motori/bottoni.js" defer></script>
