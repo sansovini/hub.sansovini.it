@@ -1,4 +1,5 @@
-// Avvisa il worker del bottone solo dopo un'interazione reale
+// Avvisa il worker del bottone solo dopo un'interazione reale,
+// indicando anche su quale pagina è avvenuta (?p=)
 (() => {
   const eventi = ["pointermove", "pointerdown", "touchstart", "wheel", "keydown"];
 
@@ -7,7 +8,9 @@
     const img = document.querySelector('img[src*="button.gif"]');
     if (!img) return; // bottone non ancora inserito: riprova al prossimo evento
     eventi.forEach((n) => removeEventListener(n, segnala));
-    navigator.sendBeacon(img.src, navigator.webdriver ? "webdriver" : "ok");
+    const u = new URL(img.src, location.href);
+    u.searchParams.set("p", location.pathname);
+    navigator.sendBeacon(u.toString(), navigator.webdriver ? "webdriver" : "ok");
   }
 
   eventi.forEach((n) => addEventListener(n, segnala, { passive: true }));

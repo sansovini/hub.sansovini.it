@@ -8,16 +8,15 @@
 
 CONGRATULATIONS, you found my humans.txt file!
 
-To search the Internet's nether regions for somewhat meaningless text
-files, you must be cunning and brave.
-
-Let's be honest, you are a nerd. No worries though, nerd is the new
-cool and Suroky respect that.
+To wander into the dusty corners of the web for a plain .txt file
+takes either remarkable curiosity or a suspiciously free afternoon.
+Let's be honest... you are a nerd. No worries though, nerd is the new
+cool and Suroky respect it.
 
 
 /* TEAM */
 Creator: Suroky
-Role: Webmaster, archivist, ascii artist, Furry
+Role: Webmaster, archivist, ASCII artist, furry
 Site: https://hub.sansovini.it/
 Main site: https://www.sansovini.it/
 GitHub: https://github.com/sansovini
@@ -25,20 +24,23 @@ Contact: https://www.sansovini.it/contattami
 Location: Italy
 
 /* THANKS */
-Webrings: ItaWebring, MelonLand Surf Club, EuroRing, Webmaster Webring
-Inspiration: GeoCities, ASCII art
+Webrings: ItaWebring, MelonLand Surf Club
+Special shoutout: All those who still read websites written by human beings
 
 /* SITE */
 First launched: 2026/02/03 (Y/M/D)
-Last update: 2026/12/19
-Language: English-Italian
-Standards: HTML5, CSS3, Vanilla JavaScript
-Hosting: Cloudflare
+Last update: 2026/12/20
+Language: English / Italian
+Standards: HTML5, CSS3, Vanilla JS
+Hosting: Cloudflare (keep the gremlins away from this site)
 Minecraft Server: https://mc.sansovini.it/
-License: Original ASCII art and GIFs are released under CC0 (Public Domain). Feel free to save, use, and remix my ASCII art, animations and GIFs on your own site. Credit is appreciated, though not required.
+License: All my original ASCII art and GIFs are CC0 (Public Domain).
+  Save them, remix them, put them on your own corner of the web.
+  Credit is nice.
 
 /* EASTER EGGS */
 https://hub.sansovini.it/ascii/blog/post/mici-e-miceti
 
-
-
+If you’ve found this human.txt file, please leave a note in the guestbook!
+I suspect you might be the only other human being to have read this little
+file, so let me know!

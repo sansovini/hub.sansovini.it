@@ -1,0 +1,5 @@
+scarica il nuovo csv da https://contatore-visite.ubisanso.workers.dev/?admin= quella parola che sai
+
+poi su linux fai
+cd /home/sansovini/Scrivania/sansovini.it/hub.sansovini.it/media/altro/statistiche/
+python3 statistiche_da_csv.py download.csv --da 2026-12-06 --a GIORNATA-DI-OGGI
