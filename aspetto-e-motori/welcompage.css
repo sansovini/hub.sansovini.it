@@ -241,3 +241,10 @@ html[lang="en"] .testa [data-lingua="en"]{background:var(--blu-scuro);color:var(
 .owp img{display:block;width:88px;height:31px;image-rendering:pixelated}
 .piede .natale{width:100%}
 .piede .natale img{display:block;max-width:100%;height:auto;margin:0 auto}
+
+
+/* webring: largo come il menu, scorre solo il contenuto sotto il titolo */
+@media (min-width:1201px){.pagina{grid-template-columns:260px minmax(0,1fr) 260px}}
+@media (min-width:901px) and (max-width:1200px){.pagina{grid-template-columns:230px minmax(0,1fr) 230px}}
+.ring-scorri{max-height:188px;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--muto) transparent}
+.ring-scorri :is(img,object,[data-webring]){max-width:100%}
