@@ -8,10 +8,11 @@
 
 CONGRATULATIONS, you found my humans.txt file!
 
-To wander into the dusty corners of the web for a plain .txt file
+To wander into the corners of the web searching for a .txt file
 takes either remarkable curiosity or a suspiciously free afternoon.
+
 Let's be honest... you are a nerd. No worries though, nerd is the new
-cool and Suroky respect it.
+cool and Suroky respect it!
 
 
 /* TEAM */
@@ -29,7 +30,7 @@ Special shoutout: All those who still read websites written by human beings
 
 /* SITE */
 First launched: 2026/02/03 (Y/M/D)
-Last update: 2026/12/20
+Last update: 2026/12/22
 Language: English / Italian
 Standards: HTML5, CSS3, Vanilla JS
 Hosting: Cloudflare (keep the gremlins away from this site)
@@ -41,6 +42,6 @@ License: All my original ASCII art and GIFs are CC0 (Public Domain).
 /* EASTER EGGS */
 https://hub.sansovini.it/ascii/blog/post/mici-e-miceti
 
-If you’ve found this human.txt file, please leave a note in the guestbook!
+If you have found this human.txt file, please leave a note in the guestbook!
 I suspect you might be the only other human being to have read this little
 file, so let me know!
